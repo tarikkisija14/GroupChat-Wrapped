@@ -532,30 +532,55 @@ console.log('\n=== STAGE 3: Profanity analysis ===');
 
 // BHS profanity patterns with word-boundary matching
 const bhsProfanity = [
-  // jeb- family
-  { pattern: /\bje+b(?:em|eš|e|u|ao|ala|ali|ati|o|iga|ote|em\s*ti|'o|emti|jes|iga)\b/gi, category: 'jeb', base: 'jebati' },
+  // jeb- family: base forms + all prefixed forms (za/od/na/s/iz/u/pod/raz/pre/o/pro)
+  { pattern: /\bje+b(?:em|eš|e[sšmnt]?|u|ao|ala|ali|ati|o|iga|ote|em\s*ti|'o|emti|jes|iv[aeiou]?|anj[eaou]?|en[iaeou]?|ač[iaeou]?|(?:a[lcč]))\b/gi, category: 'jeb', base: 'jebati' },
   { pattern: /\bjbt\b/gi, category: 'jeb', base: 'jbt' },
   { pattern: /\bjbg\b/gi, category: 'jeb', base: 'jbg' },
   { pattern: /\bjebo\b/gi, category: 'jeb', base: 'jebo' },
-  // kurac
-  { pattern: /\bkur(?:ac|ca|cu|če|cem|ci|aca|čina|cina)\b/gi, category: 'kurac', base: 'kurac' },
+  { pattern: /\b[zs]ajeb(?:a[nvšlotk]?|e[mšn]?|i[sšmn]?|u[jn]?|ava[njšmtlk]?|ancij[aeiou]?|at[iou]?|an[iaeou]?|o)?\b/gi, category: 'jeb', base: 'zajebati' },
+  { pattern: /\bodjeb(?:a[nvšlotk]?|e[mšn]?|i[sšmn]?|at[eiou]?|o|al[iaeo]?)?\b/gi, category: 'jeb', base: 'odjebati' },
+  { pattern: /\bnajeb(?:a[nvšlotk]?|e[mšn]?|o|at[iou]?|al[iaeo]?)?\b/gi, category: 'jeb', base: 'najebati' },
+  { pattern: /\bsjeb(?:a[nvšlotk]?|e[mšn]?|o|at[iou]?|al[iaeo]?)?\b/gi, category: 'jeb', base: 'sjebati' },
+  { pattern: /\bizjeb(?:a[nvšlotk]?|e[mšn]?|o|at[iou]?|al[iaeo]?)?\b/gi, category: 'jeb', base: 'izjebati' },
+  { pattern: /\bujeb(?:a[nvšlotk]?|e[mšn]?|o|at[iou]?|al[iaeo]?)?\b/gi, category: 'jeb', base: 'ujebati' },
+  { pattern: /\bpodjeb(?:a[nvšlotk]?|e[mšn]?|av[aeiou]?|o)?\b/gi, category: 'jeb', base: 'podjebati' },
+  { pattern: /\brazjeb(?:a[nvšlotk]?|e[mšn]?|o|at[iou]?|al[iaeo]?)?\b/gi, category: 'jeb', base: 'razjebati' },
+  { pattern: /\bprojeb(?:a[nvšlotk]?|e[mšn]?|o|at[iou]?|al[iaeo]?)?\b/gi, category: 'jeb', base: 'projebati' },
+  { pattern: /\bojeb(?:a[nvšlotk]?|e[mšn]?|o|at[iou]?|al[iaeo]?)?\b/gi, category: 'jeb', base: 'ojebati' },
+  // kurac — all case forms
+  { pattern: /\bkur(?:ac|ca|cu|ce|ci|č[eai]|cem|cev[iaeou]?|cin[aeiou]?|čin[aeiou]?|aca|či[ćč])\b/gi, category: 'kurac', base: 'kurac' },
   { pattern: /\bkc\b/gi, category: 'kurac', base: 'kc' },
-  // pička/pizda
-  { pattern: /\bpi(?:čk[aeiou]?|zd[aeiou]?|čku|čke|čki|čkom|čkama)\b/gi, category: 'pička', base: 'pička' },
+  // pička/pizda — all forms
+  { pattern: /\bpi[cčć]k[aeiou]?\b/gi, category: 'pička', base: 'pička' },
+  { pattern: /\bpi[cčć]k[eui]\b/gi, category: 'pička', base: 'pička' },
+  { pattern: /\bpi[cčć]ki[nms]?\b/gi, category: 'pička', base: 'pička' },
+  { pattern: /\bpi[cčć]kom\b/gi, category: 'pička', base: 'pička' },
+  { pattern: /\bpi[cčć]kama\b/gi, category: 'pička', base: 'pička' },
+  { pattern: /\bpizd[aeiou]?\b/gi, category: 'pička', base: 'pizda' },
   { pattern: /\bpzd\b/gi, category: 'pička', base: 'pzd' },
-  // sranje/govno
+  // sranje — expanded with srati, serem, usrao etc.
   { pattern: /\bsranj[eua]?\b/gi, category: 'sranje', base: 'sranje' },
-  { pattern: /\bgov(?:no|na|nu|nom|nar|nara|ance|anca|njo)\b/gi, category: 'govno', base: 'govno' },
+  { pattern: /\bsrat[iou]?\b/gi, category: 'sranje', base: 'srati' },
+  { pattern: /\bser(?:em|eš|e|u|i|emo|ete)\b/gi, category: 'sranje', base: 'serem' },
+  { pattern: /\busra[ontl][aeiou]?\b/gi, category: 'sranje', base: 'usrao' },
+  { pattern: /\bposra[ontl][aeiou]?\b/gi, category: 'sranje', base: 'posrao' },
+  // govno
+  { pattern: /\bgov(?:no|na|nu|nom|nar[aeiou]?|ance|anca|njo)\b/gi, category: 'govno', base: 'govno' },
   // mater/majka curses (NOT materijal, matematika)
   { pattern: /\b(?:u\s+)?mater(?!ijal|ematic|ija)\b/gi, category: 'mater', base: 'mater' },
-  { pattern: /\bmajku(?:\s+ti)?\b/gi, category: 'mater', base: 'majku' },
+  { pattern: /\bmajk[uaoe](?:\s+ti)?\b/gi, category: 'mater', base: 'majku' },
+  { pattern: /\bmajčin[aeiou]?\b/gi, category: 'mater', base: 'majčina' },
   // Additional
   { pattern: /\bpeder(?:u|a|e|i|sko|ska|ski|čin[aeiou])?\b/gi, category: 'peder', base: 'peder' },
   { pattern: /\bidiote?\b/gi, category: 'idiot', base: 'idiot' },
+  { pattern: /\bidiotsk[iaeou]?\b/gi, category: 'idiot', base: 'idiotski' },
   { pattern: /\bkretenu?\b/gi, category: 'kreten', base: 'kreten' },
-  { pattern: /\bdebil[aeiou]?\b/gi, category: 'debil', base: 'debil' },
-  { pattern: /\bstokou?\b/gi, category: 'stoka', base: 'stoka' },
-  { pattern: /\bmarvu?\b/gi, category: 'marva', base: 'marva' },
+  { pattern: /\bkretensk[iaeou]?\b/gi, category: 'kreten', base: 'kretenski' },
+  { pattern: /\bdebil[iaeou]?\b/gi, category: 'debil', base: 'debil' },
+  { pattern: /\bdebilsk[iaeou]?\b/gi, category: 'debil', base: 'debilski' },
+  { pattern: /\bdebilčin[aeiou]?\b/gi, category: 'debil', base: 'debilčina' },
+  { pattern: /\bstok[aoieu]?\b/gi, category: 'stoka', base: 'stoka' },
+  { pattern: /\bmarv[aoieu]?\b/gi, category: 'marva', base: 'marva' },
 ];
 
 const engProfanity = [
@@ -563,12 +588,12 @@ const engProfanity = [
   { pattern: /\bf\*ck\b/gi, category: 'fuck', base: 'fuck' },
   { pattern: /\bfck\b/gi, category: 'fuck', base: 'fuck' },
   { pattern: /\bwtf\b/gi, category: 'fuck', base: 'wtf' },
-  { pattern: /\bshi+t+(?:ty|s|ting|ted|thouse)?\b/gi, category: 'shit', base: 'shit' },
+  { pattern: /\bmotherfucker\b/gi, category: 'fuck', base: 'motherfucker' },
+  { pattern: /\bshi+t+(?:ty|s|ting|ted|thouse|show|hole|post)?\b/gi, category: 'shit', base: 'shit' },
   { pattern: /\bbullshit\b/gi, category: 'shit', base: 'bullshit' },
   { pattern: /\bbitch(?:es|ing|ass)?\b/gi, category: 'bitch', base: 'bitch' },
-  { pattern: /\bass(?:hole|holes)?\b/gi, category: 'ass', base: 'ass' },
+  { pattern: /\bass(?:hole|holes)\b/gi, category: 'ass', base: 'ass' },
   { pattern: /\bdick(?:head|s)?\b/gi, category: 'dick', base: 'dick' },
-  { pattern: /\bmotherfucker\b/gi, category: 'fuck', base: 'motherfucker' },
 ];
 
 // Stoplist for false positives
