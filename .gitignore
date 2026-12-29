@@ -1,0 +1,14 @@
+
+# Ignore everything
+*
+
+# Allow folders (to reach allowed files inside them)
+!*/
+
+# Allow only HTML, CSS and JavaScript
+!*.html
+!*.css
+!*.js
+
+# Keep this file
+!.gitignore

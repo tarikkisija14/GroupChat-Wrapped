@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanksgiving United — Wrapped 2026</title>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #12121a;
+  --bg3: #1a1a2e;
+  --purple: #a855f7;
+  --purple-dim: #7c3aed;
+  --neon: #22d3ee;
+  --green: #4ade80;
+  --orange: #fb923c;
+  --pink: #f472b6;
+  --blue: #60a5fa;
+  --red: #ef4444;
+  --yellow: #facc15;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --gold: #fbbf24;
+  --silver: #c0c0c0;
+  --bronze: #cd7f32;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+.slide-container { width: 100%; height: 100%; position: relative; }
+.slide {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  display: none; flex-direction: column; justify-content: center; align-items: center;
+  padding: 2.5vw 4vw; overflow-y: auto; overflow-x: hidden;
+}
+.slide.active { display: flex; }
+.slide.entering-right { display: flex; animation: slideInRight 0.35s ease forwards; }
+.slide.entering-left { display: flex; animation: slideInLeft 0.35s ease forwards; }
+.slide.exiting-right { display: flex; animation: slideOutRight 0.35s ease forwards; }
+.slide.exiting-left { display: flex; animation: slideOutLeft 0.35s ease forwards; }
+@keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes slideOutLeft { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-100%); opacity: 0; } }
+@keyframes slideInLeft { from { transform: translateX(-100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes slideOutRight { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+.nav-hint { position: fixed; bottom: 1.2vh; left: 50%; transform: translateX(-50%); color: var(--text-dim); font-size: 1.1vw; z-index: 100; opacity: 0.5; pointer-events: none; }
+.slide-counter { position: fixed; bottom: 1.2vh; right: 2vw; color: var(--text-dim); font-size: 1.1vw; z-index: 100; font-variant-numeric: tabular-nums; }
+.progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--purple), var(--neon)); z-index: 200; transition: width 0.3s ease; }
+h1 { font-size: clamp(2rem, 5vw, 5rem); font-weight: 900; line-height: 1.1; margin-bottom: 0.8vh; }
+h2 { font-size: clamp(1.4rem, 3.2vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 1vh; }
+h3 { font-size: clamp(1rem, 2vw, 2rem); font-weight: 700; margin-bottom: 0.8vh; }
+p, li { font-size: clamp(0.8rem, 1.3vw, 1.3rem); line-height: 1.45; }
+.subtitle { color: var(--text-dim); font-size: clamp(0.9rem, 1.6vw, 1.8rem); margin-bottom: 1.5vh; }
+.giant-stat { font-size: clamp(3rem, 10vw, 12rem); font-weight: 900; line-height: 1; }
+.big-stat { font-size: clamp(2rem, 5vw, 6rem); font-weight: 900; line-height: 1; }
+.medium-stat { font-size: clamp(1.3rem, 2.5vw, 3rem); font-weight: 800; }
+.text-purple { color: var(--purple); } .text-neon { color: var(--neon); } .text-green { color: var(--green); }
+.text-orange { color: var(--orange); } .text-pink { color: var(--pink); } .text-blue { color: var(--blue); }
+.text-red { color: var(--red); } .text-yellow { color: var(--yellow); } .text-gold { color: var(--gold); }
+.text-silver { color: var(--silver); } .text-bronze { color: var(--bronze); } .text-dim { color: var(--text-dim); }
+.gradient-text { background: linear-gradient(135deg, var(--purple), var(--neon), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.gradient-orange { background: linear-gradient(135deg, var(--orange), var(--red)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.text-center { text-align: center; } .w-full { width: 100%; }
+.mt-1 { margin-top: 0.5vh; } .mt-2 { margin-top: 1.5vh; } .mt-3 { margin-top: 2vh; }
+.card { background: var(--bg2); border: 1px solid rgba(168,85,247,0.2); border-radius: 1rem; padding: 1.2vw 1.8vw; }
+.card-glow { background: var(--bg2); border: 1px solid rgba(168,85,247,0.4); border-radius: 1rem; padding: 1.2vw 1.8vw; box-shadow: 0 0 20px rgba(168,85,247,0.15); }
+.award-card { background: linear-gradient(135deg, var(--bg3), var(--bg2)); border: 2px solid var(--gold); border-radius: 1rem; padding: 1.5vw 2vw; text-align: center; box-shadow: 0 0 25px rgba(251,191,36,0.1); }
+.leaderboard { width: 100%; max-width: 80vw; }
+.lb-row { display: flex; align-items: center; padding: 0.5vh 0.8vw; margin: 0.2vh 0; border-radius: 0.4rem; font-size: clamp(0.75rem, 1.25vw, 1.2rem); }
+.lb-row:nth-child(1) { background: rgba(251,191,36,0.15); border-left: 3px solid var(--gold); }
+.lb-row:nth-child(2) { background: rgba(192,192,192,0.1); border-left: 3px solid var(--silver); }
+.lb-row:nth-child(3) { background: rgba(205,127,50,0.1); border-left: 3px solid var(--bronze); }
+.lb-row:nth-child(n+4) { background: rgba(255,255,255,0.03); border-left: 3px solid transparent; }
+.lb-rank { width: 2.5vw; font-weight: 900; color: var(--text-dim); text-align: center; }
+.lb-name { flex: 1; font-weight: 600; }
+.lb-bar-wrap { width: 25vw; height: 1.6vh; background: var(--bg); border-radius: 1vh; overflow: hidden; margin: 0 0.8vw; }
+.lb-bar { height: 100%; border-radius: 1vh; }
+.lb-val { min-width: 8vw; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.chart { width: 100%; max-width: 80vw; }
+.bar-chart { display: flex; align-items: flex-end; justify-content: space-around; height: 22vh; gap: 0.3vw; }
+.bar-col { display: flex; flex-direction: column; align-items: center; flex: 1; height: 100%; justify-content: flex-end; }
+.bar { width: 70%; border-radius: 0.3rem 0.3rem 0 0; min-width: 0.5vw; }
+.bar-label { font-size: clamp(0.5rem, 0.85vw, 0.75rem); color: var(--text-dim); margin-top: 0.3vh; }
+.bar-val { font-size: clamp(0.45rem, 0.75vw, 0.65rem); color: var(--text); font-weight: 700; margin-bottom: 0.2vh; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14vw, 1fr)); gap: 1.2vw; width: 100%; max-width: 88vw; }
+.stat-card { background: var(--bg2); border-radius: 0.7rem; padding: 1.2vw; text-align: center; border: 1px solid rgba(255,255,255,0.05); }
+.stat-card .stat-num { font-size: clamp(1.3rem, 3vw, 2.8rem); font-weight: 900; }
+.stat-card .stat-label { font-size: clamp(0.6rem, 0.9vw, 0.85rem); color: var(--text-dim); margin-top: 0.3vh; }
+.scroll-content { overflow-y: auto; max-height: 82vh; width: 100%; max-width: 92vw; padding-right: 0.5vw; }
+.scroll-content::-webkit-scrollbar { width: 4px; } .scroll-content::-webkit-scrollbar-thumb { background: var(--purple-dim); border-radius: 2px; }
+.profile-card { background: var(--bg2); border: 1px solid rgba(168,85,247,0.2); border-radius: 0.8rem; padding: 1vw; font-size: clamp(0.6rem, 0.9vw, 0.8rem); }
+.profile-card h4 { font-size: clamp(0.8rem, 1.1vw, 1rem); margin-bottom: 0.3vh; }
+.profile-stat { display: flex; justify-content: space-between; padding: 0.12vh 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.quote { background: var(--bg3); border-left: 4px solid var(--purple); padding: 1.2vw 1.8vw; border-radius: 0 0.5rem 0.5rem 0; font-style: italic; font-size: clamp(0.85rem, 1.3vw, 1.3rem); max-width: 70vw; margin: 0.6vh 0; }
+.quote-author { color: var(--purple); font-style: normal; font-weight: 700; margin-top: 0.3vh; font-size: clamp(0.7rem, 1vw, 0.9rem); }
+.overview-grid { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 300; display: none; overflow-y: auto; padding: 2vh 2vw; }
+.overview-grid.visible { display: grid; grid-template-columns: repeat(auto-fill, minmax(10vw, 1fr)); gap: 0.6vw; align-content: start; }
+.overview-thumb { background: var(--bg3); border-radius: 0.4rem; padding: 0.4vw; cursor: pointer; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 0.6vw; border: 1px solid transparent; }
+.overview-thumb:hover { border-color: var(--purple); transform: scale(1.05); }
+.overview-thumb.current { border-color: var(--neon); }
+.two-col { display: flex; gap: 2vw; width: 100%; max-width: 88vw; }
+.two-col > div { flex: 1; }
+small { font-size: 0.8em; }
+@media (max-width: 768px) { .slide { padding: 4vw; } .two-col { flex-direction: column; } .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progress"></div>
+<div class="slide-counter" id="counter"></div>
+<div class="nav-hint">← → navigate · Esc overview</div>
+<div class="overview-grid" id="overview"></div>
+<div class="slide-container" id="slides">
+
+<!-- S0: COVER -->
+<div class="slide text-center" data-title="Cover">
+<p class="subtitle" style="letter-spacing:0.5vw;text-transform:uppercase;font-size:clamp(0.7rem,1.1vw,1.1rem)">The Annual Investigation</p>
+<h1 class="gradient-text" style="font-size:clamp(3rem,8vw,9rem);margin:2vh 0">WRAPPED 2026</h1>
+<h2 style="font-weight:400;font-size:clamp(1.1rem,2.3vw,2.3rem)">THANKSGIVING UNITED</h2>
+<div style="margin-top:3vh;display:flex;gap:3vw;flex-wrap:wrap;justify-content:center">
+<div><span class="big-stat text-purple countup" data-target="216859">0</span><br><span class="text-dim">messages</span></div>
+<div><span class="big-stat text-neon countup" data-target="1402587">0</span><br><span class="text-dim">words</span></div>
+<div><span class="big-stat text-orange countup" data-target="12">0</span><br><span class="text-dim">suspects</span></div>
+</div>
+<p class="text-dim mt-3" style="font-size:clamp(0.7rem,1vw,0.9rem)">Dec 28, 2025 — Dec 28, 2026 · Every message analyzed. No mercy.</p>
+</div>
+
+<!-- S1: YEAR IN NUMBERS -->
+<div class="slide text-center" data-title="Year in Numbers">
+<h2>The Year in <span class="gradient-text">Numbers</span></h2>
+<div class="stats-grid mt-2">
+<div class="stat-card"><div class="stat-num text-purple countup" data-target="216859">0</div><div class="stat-label">Total Messages</div></div>
+<div class="stat-card"><div class="stat-num text-neon countup" data-target="1402587">0</div><div class="stat-label">Total Words</div></div>
+<div class="stat-card"><div class="stat-num text-orange countup" data-target="593">0</div><div class="stat-label">Avg Messages/Day</div></div>
+<div class="stat-card"><div class="stat-num text-green countup" data-target="17284">0</div><div class="stat-label">Swear Words</div></div>
+<div class="stat-card"><div class="stat-num text-pink countup" data-target="36555">0</div><div class="stat-label">Reactions Given</div></div>
+<div class="stat-card"><div class="stat-num text-gold">2,868</div><div class="stat-label">Most Messages/Day<br><small class="text-neon">July 2, 2026</small></div></div>
+<div class="stat-card"><div class="stat-num text-purple">30,212</div><div class="stat-label">Most Active Month<br><small class="text-neon">June 2026</small></div></div>
+<div class="stat-card"><div class="stat-num text-orange">22:00</div><div class="stat-label">Peak Hour<br><small class="text-dim">24,440 msgs at 10 PM</small></div></div>
+<div class="stat-card"><div class="stat-num text-green">Sunday</div><div class="stat-label">Most Active Day<br><small class="text-dim">39,541 messages</small></div></div>
+<div class="stat-card"><div class="stat-num text-pink">12,502</div><div class="stat-label">Photos Shared</div></div>
+</div>
+<p class="text-dim mt-2">That's <span class="text-orange">9 novels</span> of text. What you typed instead of being productive.</p>
+</div>
+
+<!-- S2: MESSAGE LEADERBOARD -->
+<div class="slide" data-title="Message Leaderboard">
+<h2 class="text-center">Message <span class="text-purple">Leaderboard</span></h2>
+<p class="subtitle text-center">Who talked the most (and wouldn't shut up)</p>
+<div class="leaderboard mt-1">
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Mirza Kapetanović</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:100%;background:linear-gradient(90deg,var(--gold),var(--orange))"></div></div><span class="lb-val text-gold">35,265 <small class="text-dim">(16.3%)</small></span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Aladin Dautefendić</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:96%;background:linear-gradient(90deg,var(--silver),#888)"></div></div><span class="lb-val text-silver">33,836 <small class="text-dim">(15.6%)</small></span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Džafer Nuhić</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:86%;background:linear-gradient(90deg,var(--bronze),#a0522d)"></div></div><span class="lb-val text-bronze">30,319 <small class="text-dim">(14.0%)</small></span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Ismir Behadarević</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:79%;background:var(--purple)"></div></div><span class="lb-val">27,744 <small class="text-dim">(12.8%)</small></span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Armin Mujagic</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:72%;background:var(--neon)"></div></div><span class="lb-val">25,265 <small class="text-dim">(11.7%)</small></span></div>
+<div class="lb-row"><span class="lb-rank">6</span><span class="lb-name">Adnan Bajrić</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:45%;background:var(--blue)"></div></div><span class="lb-val">15,962 <small class="text-dim">(7.4%)</small></span></div>
+<div class="lb-row"><span class="lb-rank">7</span><span class="lb-name">Senaid Bošković</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:41%;background:var(--green)"></div></div><span class="lb-val">14,413 <small class="text-dim">(6.6%)</small></span></div>
+<div class="lb-row"><span class="lb-rank">8</span><span class="lb-name">Amar Spahic</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:35%;background:var(--orange)"></div></div><span class="lb-val">12,413 <small class="text-dim">(5.7%)</small></span></div>
+<div class="lb-row"><span class="lb-rank">9</span><span class="lb-name">Tarik Kišija</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:32%;background:var(--pink)"></div></div><span class="lb-val">11,408 <small class="text-dim">(5.3%)</small></span></div>
+<div class="lb-row"><span class="lb-rank">10</span><span class="lb-name">Edin Dzaferagic</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:25%;background:var(--red)"></div></div><span class="lb-val">8,908 <small class="text-dim">(4.1%)</small></span></div>
+</div>
+<p class="text-dim mt-1 text-center">Top 5 account for <span class="text-purple">70.4%</span> of all messages. The rest of you are furniture.</p>
+</div>
+
+<!-- S3: MONTHLY ACTIVITY -->
+<div class="slide text-center" data-title="Monthly Activity">
+<h2>Monthly <span class="text-neon">Activity</span></h2>
+<div class="chart mt-1">
+<div class="bar-chart">
+<div class="bar-col"><span class="bar-val">16.5K</span><div class="bar" style="height:52%;background:var(--purple)"></div><span class="bar-label">Jan</span></div>
+<div class="bar-col"><span class="bar-val">14.9K</span><div class="bar" style="height:47%;background:var(--purple)"></div><span class="bar-label">Feb</span></div>
+<div class="bar-col"><span class="bar-val">24.2K</span><div class="bar" style="height:77%;background:var(--neon)"></div><span class="bar-label">Mar</span></div>
+<div class="bar-col"><span class="bar-val">20.4K</span><div class="bar" style="height:65%;background:var(--purple)"></div><span class="bar-label">Apr</span></div>
+<div class="bar-col"><span class="bar-val">21.4K</span><div class="bar" style="height:68%;background:var(--purple)"></div><span class="bar-label">May</span></div>
+<div class="bar-col"><span class="bar-val">30.2K</span><div class="bar" style="height:96%;background:var(--gold)"></div><span class="bar-label">Jun</span></div>
+<div class="bar-col"><span class="bar-val">23.3K</span><div class="bar" style="height:74%;background:var(--neon)"></div><span class="bar-label">Jul</span></div>
+<div class="bar-col"><span class="bar-val">12.7K</span><div class="bar" style="height:40%;background:var(--purple-dim)"></div><span class="bar-label">Aug</span></div>
+<div class="bar-col"><span class="bar-val">11.4K</span><div class="bar" style="height:36%;background:var(--purple-dim)"></div><span class="bar-label">Sep</span></div>
+<div class="bar-col"><span class="bar-val">16.7K</span><div class="bar" style="height:53%;background:var(--purple)"></div><span class="bar-label">Oct</span></div>
+<div class="bar-col"><span class="bar-val">13.3K</span><div class="bar" style="height:42%;background:var(--purple-dim)"></div><span class="bar-label">Nov</span></div>
+<div class="bar-col"><span class="bar-val">8.7K</span><div class="bar" style="height:28%;background:var(--purple-dim)"></div><span class="bar-label">Dec</span></div>
+</div>
+</div>
+<p class="text-dim mt-1"><span class="text-gold">June 2026</span> = 30,212 messages. Summer transfer window + Euro vibes = no sleep.</p>
+</div>
+
+<!-- S4: HOURLY -->
+<div class="slide text-center" data-title="Hourly Activity">
+<h2>When You <span class="text-orange">Talk</span></h2>
+<div class="chart mt-1">
+<div class="bar-chart">
+<div class="bar-col"><span class="bar-val">11.3K</span><div class="bar" style="height:46%;background:var(--purple)"></div><span class="bar-label">0</span></div>
+<div class="bar-col"><span class="bar-val">5.2K</span><div class="bar" style="height:21%;background:var(--purple-dim)"></div><span class="bar-label">1</span></div>
+<div class="bar-col"><span class="bar-val">2.8K</span><div class="bar" style="height:12%;background:var(--bg3)"></div><span class="bar-label">2</span></div>
+<div class="bar-col"><span class="bar-val">1.9K</span><div class="bar" style="height:8%;background:var(--bg3)"></div><span class="bar-label">3</span></div>
+<div class="bar-col"><span class="bar-val">0.8K</span><div class="bar" style="height:3%;background:var(--bg3)"></div><span class="bar-label">4</span></div>
+<div class="bar-col"><span class="bar-val">0.7K</span><div class="bar" style="height:3%;background:var(--bg3)"></div><span class="bar-label">5</span></div>
+<div class="bar-col"><span class="bar-val">0.4K</span><div class="bar" style="height:2%;background:var(--bg3)"></div><span class="bar-label">6</span></div>
+<div class="bar-col"><span class="bar-val">0.8K</span><div class="bar" style="height:3%;background:var(--bg3)"></div><span class="bar-label">7</span></div>
+<div class="bar-col"><span class="bar-val">1.4K</span><div class="bar" style="height:6%;background:var(--purple-dim)"></div><span class="bar-label">8</span></div>
+<div class="bar-col"><span class="bar-val">2.9K</span><div class="bar" style="height:12%;background:var(--purple-dim)"></div><span class="bar-label">9</span></div>
+<div class="bar-col"><span class="bar-val">4.5K</span><div class="bar" style="height:18%;background:var(--purple)"></div><span class="bar-label">10</span></div>
+<div class="bar-col"><span class="bar-val">8.1K</span><div class="bar" style="height:33%;background:var(--purple)"></div><span class="bar-label">11</span></div>
+<div class="bar-col"><span class="bar-val">9.2K</span><div class="bar" style="height:38%;background:var(--neon)"></div><span class="bar-label">12</span></div>
+<div class="bar-col"><span class="bar-val">9.9K</span><div class="bar" style="height:41%;background:var(--neon)"></div><span class="bar-label">13</span></div>
+<div class="bar-col"><span class="bar-val">10.3K</span><div class="bar" style="height:42%;background:var(--neon)"></div><span class="bar-label">14</span></div>
+<div class="bar-col"><span class="bar-val">12.0K</span><div class="bar" style="height:49%;background:var(--blue)"></div><span class="bar-label">15</span></div>
+<div class="bar-col"><span class="bar-val">11.6K</span><div class="bar" style="height:48%;background:var(--blue)"></div><span class="bar-label">16</span></div>
+<div class="bar-col"><span class="bar-val">13.0K</span><div class="bar" style="height:53%;background:var(--orange)"></div><span class="bar-label">17</span></div>
+<div class="bar-col"><span class="bar-val">14.9K</span><div class="bar" style="height:61%;background:var(--orange)"></div><span class="bar-label">18</span></div>
+<div class="bar-col"><span class="bar-val">17.1K</span><div class="bar" style="height:70%;background:var(--pink)"></div><span class="bar-label">19</span></div>
+<div class="bar-col"><span class="bar-val">15.4K</span><div class="bar" style="height:63%;background:var(--pink)"></div><span class="bar-label">20</span></div>
+<div class="bar-col"><span class="bar-val">18.8K</span><div class="bar" style="height:77%;background:var(--red)"></div><span class="bar-label">21</span></div>
+<div class="bar-col"><span class="bar-val">24.4K</span><div class="bar" style="height:100%;background:var(--gold)"></div><span class="bar-label">22</span></div>
+<div class="bar-col"><span class="bar-val">19.3K</span><div class="bar" style="height:79%;background:var(--red)"></div><span class="bar-label">23</span></div>
+</div>
+</div>
+<p class="text-dim mt-1">Peak: <span class="text-gold">10 PM</span>. Dead zone: <span class="text-dim">6 AM</span> (395 msgs all year). None of you are early risers.</p>
+</div>
+
+<!-- S5: VOLUME VS SUBSTANCE -->
+<div class="slide text-center" data-title="Volume vs Substance">
+<h2>Volume vs. <span class="text-green">Substance</span></h2>
+<div class="two-col mt-2">
+<div>
+<h3 class="text-neon" style="font-size:clamp(0.85rem,1.2vw,1.2rem)">Avg Words/Message</h3>
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Ismir B.</span><span class="lb-val text-gold">8.7</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Mirza K.</span><span class="lb-val text-silver">8.1</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Adnan B.</span><span class="lb-val text-bronze">6.4</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Džafer N.</span><span class="lb-val">6.4</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Senaid B.</span><span class="lb-val">6.3</span></div>
+</div>
+<div>
+<h3 class="text-orange" style="font-size:clamp(0.85rem,1.2vw,1.2rem)">Total Words Written</h3>
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Mirza K.</span><span class="lb-val text-gold">284,475</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Ismir B.</span><span class="lb-val text-silver">241,820</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Džafer N.</span><span class="lb-val text-bronze">193,946</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Aladin D.</span><span class="lb-val">162,687</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Armin M.</span><span class="lb-val">133,452</span></div>
+</div>
+</div>
+<div class="card mt-2" style="max-width:70vw;margin:0 auto"><p><span class="text-purple">Aladin</span> sends nearly as many msgs as Mirza but writes <span class="text-orange">40% fewer words</span>. 4.8 w/msg — the short-message machine. <span class="text-green">Ismir</span> writes most per message (8.7) — when he talks, he has something to say.</p></div>
+</div>
+
+<!-- S6: ACTIVITY AWARDS -->
+<div class="slide text-center" data-title="Activity Awards">
+<h2>Activity <span class="text-gold">Awards</span></h2>
+<div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(17vw,1fr))">
+<div class="award-card"><p class="text-gold" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🏆 MOST ACTIVE</p><h3 class="text-gold">Mirza Kapetanović</h3><p class="text-dim">35,265 msgs · 284K words · 365/365 days</p></div>
+<div class="award-card"><p class="text-neon" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">⚡ NOTIFICATION MACHINE</p><h3 class="text-neon">Aladin Dautefendić</h3><p class="text-dim">33,836 msgs · 4.8 avg w/msg · 365-day streak</p></div>
+<div class="award-card"><p class="text-green" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">📊 NEVER MISSED A DAY</p><h3 class="text-green">Mirza, Aladin, Džafer</h3><p class="text-dim">365-day consecutive streaks</p></div>
+<div class="award-card"><p class="text-pink" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">👻 GHOST</p><h3 class="text-pink">Josip Poje</h3><p class="text-dim">49 messages all year · 0.02%</p></div>
+<div class="award-card"><p class="text-blue" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">💬 DEFIBRILLATOR</p><h3 class="text-blue">Aladin Dautefendić</h3><p class="text-dim">121 chat revivals</p></div>
+<div class="award-card"><p class="text-orange" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">📱 GLUED TO PHONE</p><h3 class="text-orange">Aladin Dautefendić</h3><p class="text-dim">23-second median response</p></div>
+</div>
+</div>
+
+<!-- S7: REACTIONS -->
+<div class="slide text-center" data-title="Reactions">
+<h2>The <span class="text-pink">Reaction</span> Economy</h2>
+<div class="two-col mt-2">
+<div>
+<h3 class="text-gold" style="font-size:clamp(0.85rem,1.2vw,1.2rem)">Most Received</h3>
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Mirza K.</span><span class="lb-val text-gold">6,703</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Ismir B.</span><span class="lb-val text-silver">5,255</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Džafer N.</span><span class="lb-val text-bronze">4,843</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Aladin D.</span><span class="lb-val">4,413</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Adnan B.</span><span class="lb-val">3,460</span></div>
+</div>
+<div>
+<h3 class="text-neon" style="font-size:clamp(0.85rem,1.2vw,1.2rem)">Most Given</h3>
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Aladin D.</span><span class="lb-val text-gold">9,541 😱</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Armin M.</span><span class="lb-val text-silver">7,900</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Džafer N.</span><span class="lb-val text-bronze">5,773</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Adnan B.</span><span class="lb-val">3,186</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Amar S.</span><span class="lb-val">3,026</span></div>
+</div>
+</div>
+<div class="card mt-2" style="max-width:70vw;margin:0 auto"><p><span class="text-gold">Aladin</span> gave <span class="text-gold">9,541</span> reactions — the group's unpaid hype man. <span class="text-purple">Mirza</span> has a 5.25:1 ratio — gets love, radiates nothing. <span class="text-blue">Armin</span> gives 5x more than he gets (0.19 ratio).</p></div>
+</div>
+
+<!-- S8: RESPONSE DYNAMICS -->
+<div class="slide text-center" data-title="Response Dynamics">
+<h2>Response <span class="text-neon">Dynamics</span></h2>
+<div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(19vw,1fr))">
+<div class="award-card" style="border-color:var(--red)"><p class="text-red" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">☠️ CONVERSATION TERMINATOR</p><h3 class="text-red">Mirza Kapetanović</h3><p class="text-dim">100 conversation kills</p><p>His messages put the group to sleep.</p></div>
+<div class="award-card" style="border-color:var(--blue)"><p class="text-blue" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">👀 LEFT ON READ</p><h3 class="text-blue">Senaid Bošković</h3><p class="text-dim">18.9 ignored per 1,000 msgs</p><p>The group's designated "seen" merchant.</p></div>
+<div class="award-card" style="border-color:var(--green)"><p class="text-green" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🫀 DEFIBRILLATOR</p><h3 class="text-green">Aladin Dautefendić</h3><p class="text-dim">121 chat revivals</p><p>The group's pacemaker.</p></div>
+<div class="award-card" style="border-color:var(--orange)"><p class="text-orange" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">💬 YAP MACHINE</p><h3 class="text-orange">Ismir Behadarević</h3><p class="text-dim">15 consecutive messages</p><p>When Ismir starts, everyone waits.</p></div>
+</div>
+</div>
+
+<!-- S9: SIGNATURE WORDS -->
+<div class="slide" data-title="Signature Words">
+<h2 class="text-center">Linguistic <span class="text-purple">Fingerprint</span></h2>
+<p class="subtitle text-center">Words that essentially only YOU use — your verbal DNA</p>
+<div class="scroll-content" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(20vw,1fr));gap:0.8vw">
+<div class="card"><h4 class="text-gold">Mirza K. <small class="text-dim">🏴 Chelsea</small></h4><p style="font-size:clamp(0.65rem,0.9vw,0.85rem)"><span class="text-neon">chelski</span>(124) · vjrv(255) · lol(616) · gaser · eventualno · doduse</p></div>
+<div class="card"><h4 class="text-purple">Aladin D. <small class="text-dim">🔴 Liverpool</small></h4><p style="font-size:clamp(0.65rem,0.9vw,0.85rem)"><span class="text-neon">wallahi</span>(121) · meta(404) · enigme · brete · stejto · dautefendić-mutu</p></div>
+<div class="card"><h4 class="text-neon">Ismir B. <small class="text-dim">⚪ Real Madrid</small></h4><p style="font-size:clamp(0.65rem,0.9vw,0.85rem)"><span class="text-neon">lmao</span>(435) · doduse(279) · literally · haha(859) · sad(964)</p></div>
+<div class="card"><h4 class="text-orange">Armin M. <small class="text-dim">🔴 Arsenal</small></h4><p style="font-size:clamp(0.65rem,0.9vw,0.85rem)"><span class="text-neon">kareniqi</span>(256) · vedat(256) · hahaha(561) · msm(253)</p></div>
+<div class="card"><h4 class="text-green">Džafer N. <small class="text-dim">⚪⚫ Juventus</small></h4><p style="font-size:clamp(0.65rem,0.9vw,0.85rem)"><span class="text-neon">nuhić-johnson</span>(360) · protiv(424) · ide(511) · samo(736)</p></div>
+<div class="card"><h4 class="text-pink">Senaid B. <small class="text-dim">🔴 Liverpool</small></h4><p style="font-size:clamp(0.65rem,0.9vw,0.85rem)"><span class="text-neon">ozempik</span>(105) · jel'(108) · nocas(34) · što(203)</p></div>
+<div class="card"><h4 class="text-red">Adnan B. <small class="text-dim">🔵🔴 Barcelona</small></h4><p style="font-size:clamp(0.65rem,0.9vw,0.85rem)"><span class="text-neon">jbt</span>(348) · šta(496) · baš(156) · večeras(113)</p></div>
+<div class="card"><h4 class="text-blue">Amar S. <small class="text-dim">🔵🔴 Barcelona</small></h4><p style="font-size:clamp(0.65rem,0.9vw,0.85rem)"><span class="text-neon">nezz</span>(99) · jel(368) · message · reacted</p></div>
+<div class="card"><h4 class="text-orange">Tarik K. <small class="text-dim">⚪ Real Madrid</small></h4><p style="font-size:clamp(0.65rem,0.9vw,0.85rem)"><span class="text-neon">msm</span>(123) · bas(227) · edited(21) · sta(201)</p></div>
+<div class="card"><h4 class="text-neon">Edin Dz. <small class="text-dim">🔴 Bayern</small></h4><p style="font-size:clamp(0.65rem,0.9vw,0.85rem)"><span class="text-neon">hahaha</span>(151) · jel(203) · ovo(338) · bas(147)</p></div>
+</div>
+</div>
+
+<!-- S10: LAUGHTER & VOCAB -->
+<div class="slide text-center" data-title="Laughter & Vocab">
+<h2>Laughter <span class="text-yellow">Index</span></h2>
+<div class="two-col mt-2">
+<div>
+<h3 class="text-yellow" style="font-size:clamp(0.85rem,1.2vw,1.2rem)">😂 Laughs Written</h3>
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Mirza K.</span><span class="lb-val text-gold">2,904</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Ismir B.</span><span class="lb-val text-silver">1,589</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Armin M.</span><span class="lb-val text-bronze">1,388</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Aladin D.</span><span class="lb-val">890</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Džafer N.</span><span class="lb-val">832</span></div>
+<p class="text-dim mt-1" style="font-size:clamp(0.6rem,0.9vw,0.8rem)"><span class="text-yellow">Armin</span> writes the longest laughs — avg 7.1 chars. When Armin laughs, he <i>commits</i>.</p>
+</div>
+<div>
+<h3 class="text-purple" style="font-size:clamp(0.85rem,1.2vw,1.2rem)">📚 Vocabulary</h3>
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Edin Dz.</span><span class="lb-val text-gold">0.245</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Tarik K.</span><span class="lb-val text-silver">0.231</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Amar S.</span><span class="lb-val text-bronze">0.222</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Senaid B.</span><span class="lb-val">0.190</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Adnan B.</span><span class="lb-val">0.179</span></div>
+<p class="text-dim mt-1" style="font-size:clamp(0.6rem,0.9vw,0.8rem)">📖 THE POET: <span class="text-gold">Edin</span> (0.245). 🔊 CAPS LOCK: <span class="text-red">Aladin</span> (430 caps msgs, 1.27%).</p>
+</div>
+</div>
+</div>
+
+<!-- S11: PROFANITY LEADERBOARD -->
+<div class="slide" data-title="Profanity League">
+<h2 class="text-center">The <span class="gradient-orange">Profanity</span> League</h2>
+<p class="subtitle text-center">17,284 swear words. 47 per day. You animals.</p>
+<div class="leaderboard mt-1">
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Džafer Nuhić</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:100%;background:linear-gradient(90deg,var(--red),var(--orange))"></div></div><span class="lb-val"><span class="text-gold">3,665</span> <small class="text-dim">(18.9/1k w)</small></span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Mirza Kapetanović</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:89%;background:linear-gradient(90deg,var(--red),var(--pink))"></div></div><span class="lb-val"><span class="text-silver">3,273</span> <small class="text-dim">(11.5/1k w)</small></span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Aladin Dautefendić</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:67%;background:linear-gradient(90deg,var(--orange),var(--yellow))"></div></div><span class="lb-val"><span class="text-bronze">2,445</span> <small class="text-dim">(15.0/1k w)</small></span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Ismir Behadarević</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:60%;background:var(--pink)"></div></div><span class="lb-val">2,185 <small class="text-dim">(9.0/1k w)</small></span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Adnan Bajrić</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:51%;background:var(--orange)"></div></div><span class="lb-val">1,875 <small class="text-dim">(18.4/1k w)</small></span></div>
+<div class="lb-row"><span class="lb-rank">6</span><span class="lb-name">Armin Mujagic</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:33%;background:var(--purple)"></div></div><span class="lb-val">1,199</span></div>
+<div class="lb-row"><span class="lb-rank">7</span><span class="lb-name">Senaid Bošković</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:20%;background:var(--blue)"></div></div><span class="lb-val">720</span></div>
+<div class="lb-row"><span class="lb-rank">8</span><span class="lb-name">Edin Dzaferagic</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:19%;background:var(--neon)"></div></div><span class="lb-val">699</span></div>
+<div class="lb-row"><span class="lb-rank">9</span><span class="lb-name">Amar Spahic</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:17%;background:var(--green)"></div></div><span class="lb-val">626</span></div>
+<div class="lb-row"><span class="lb-rank">10</span><span class="lb-name">Tarik Kišija</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:14%;background:var(--text-dim)"></div></div><span class="lb-val">523</span></div>
+</div>
+<p class="text-dim mt-1 text-center">Density champ: <span class="text-red">Adnan</span> at 18.4/1k words — fewer msgs but maximum concentration.</p>
+</div>
+
+<!-- S12: PROFANITY BREAKDOWN -->
+<div class="slide text-center" data-title="Profanity Breakdown">
+<h2>Profanity <span class="text-red">Breakdown</span></h2>
+<p class="subtitle">What they say and how they say it</p>
+<div class="two-col mt-1">
+<div>
+<h3 class="text-red" style="font-size:clamp(0.85rem,1.2vw,1.2rem)">🇧🇦 BHS Categories</h3>
+<div class="lb-row"><span class="lb-rank">1</span><span class="lb-name">jeb- family</span><span class="lb-val text-red">10,854</span></div>
+<div class="lb-row"><span class="lb-rank">2</span><span class="lb-name">kurac</span><span class="lb-val text-orange">2,207</span></div>
+<div class="lb-row"><span class="lb-rank">3</span><span class="lb-name">mater/majka</span><span class="lb-val">1,064</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">pička/pizda</span><span class="lb-val">1,003</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">debil</span><span class="lb-val">417</span></div>
+<div class="lb-row"><span class="lb-rank">6</span><span class="lb-name">sranje</span><span class="lb-val">412</span></div>
+<div class="lb-row"><span class="lb-rank">7</span><span class="lb-name">idiot</span><span class="lb-val">250</span></div>
+<div class="lb-row"><span class="lb-rank">8</span><span class="lb-name">kreten</span><span class="lb-val">217</span></div>
+<div class="lb-row"><span class="lb-rank">9</span><span class="lb-name">govno</span><span class="lb-val">168</span></div>
+<div class="lb-row"><span class="lb-rank">10</span><span class="lb-name">stoka</span><span class="lb-val">84</span></div>
+</div>
+<div>
+<h3 class="text-blue" style="font-size:clamp(0.85rem,1.2vw,1.2rem)">🇬🇧 English</h3>
+<div class="lb-row"><span class="lb-rank">1</span><span class="lb-name">shit/bullshit</span><span class="lb-val text-blue">283</span></div>
+<div class="lb-row"><span class="lb-rank">2</span><span class="lb-name">fuck/fck/wtf</span><span class="lb-val text-neon">271</span></div>
+<div class="lb-row"><span class="lb-rank">3</span><span class="lb-name">peder</span><span class="lb-val">40</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">bitch</span><span class="lb-val">14</span></div>
+<p class="mt-2 card" style="text-align:left"><b class="text-red">jeb-</b> family = 62.8% of all profanity. The Balkan default.<br><br><b class="text-gold">Pička leaderboard:</b><br>1. Aladin: 211 · 2. Ismir: 175 · 3. Džafer: 163<br>4. Mirza: 123 · 5. Adnan: 44</p>
+</div>
+</div>
+</div>
+
+<!-- S13: PROFANITY AWARDS -->
+<div class="slide text-center" data-title="Profanity Awards">
+<h2>Profanity <span class="text-gold">Awards</span></h2>
+<div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(19vw,1fr))">
+<div class="award-card" style="border-color:var(--red)"><p class="text-red" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">👑 PROFANITY KING</p><h3 class="text-red">Džafer Nuhić</h3><p class="text-dim">3,665 total · jeb=2,522 · mater=319 · kurac=248</p><p>10 swear words per day, every day, for a year.</p></div>
+<div class="award-card" style="border-color:var(--orange)"><p class="text-orange" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">💣 DENSITY CHAMPION</p><h3 class="text-orange">Adnan Bajrić</h3><p class="text-dim">18.4 per 1,000 words</p><p>1 profanity every 54 words. Each sentence a minefield.</p></div>
+<div class="award-card" style="border-color:var(--pink)"><p class="text-pink" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🔥 KURAC CHAMPION</p><h3 class="text-pink">Mirza Kapetanović</h3><p class="text-dim">541 "kurac" references</p><p>1.5 times per day. Impressive commitment.</p></div>
+<div class="award-card" style="border-color:var(--blue)"><p class="text-blue" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🌍 BILINGUAL SWEARER</p><h3 class="text-blue">Ismir & Aladin</h3><p class="text-dim">110+97 shit · 64+97 fuck</p><p>Fluent in two languages of profanity.</p></div>
+</div>
+</div>
+
+<!-- S14: GOD'S MOST WANTED -->
+<div class="slide text-center" data-title="God's Most Wanted">
+<h2>God's Most <span class="text-yellow">Wanted</span></h2>
+<p class="subtitle">Religious profanity — who talks to God the wrong way</p>
+<div class="two-col mt-1" style="align-items:start">
+<div>
+<h3 style="font-size:clamp(0.85rem,1.2vw,1.2rem)">⛪ Bog/Boga — 362 incidents</h3>
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Aladin D.</span><span class="lb-val text-gold">159</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Mirza K.</span><span class="lb-val text-silver">100</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Ismir B.</span><span class="lb-val text-bronze">50</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Adnan B.</span><span class="lb-val">31</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Nerko B.</span><span class="lb-val">12</span></div>
+<div class="lb-row"><span class="lb-rank">6</span><span class="lb-name">Senaid B.</span><span class="lb-val">10</span></div>
+</div>
+<div>
+<h3 style="font-size:clamp(0.85rem,1.2vw,1.2rem)">☪️ Allah/Alah — 54 incidents</h3>
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Mirza K.</span><span class="lb-val text-gold">33</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Ismir B.</span><span class="lb-val text-silver">10</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Aladin D.</span><span class="lb-val text-bronze">5</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Adnan B.</span><span class="lb-val">3</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Senaid B.</span><span class="lb-val">3</span></div>
+<p class="mt-1 text-dim" style="font-size:clamp(0.6rem,0.9vw,0.8rem)">Pattern: "jebem ti Allaha/Alaha", "Allah te jebo", etc. Counts "alah" spelling too.</p>
+</div>
+</div>
+<div class="stats-grid mt-1" style="grid-template-columns:repeat(3,1fr)">
+<div class="award-card" style="border-color:var(--yellow)"><p class="text-yellow" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">⚡ GOD'S MOST WANTED</p><h3 class="text-yellow">Aladin D.</h3><p>159 Bog + 5 Allah = 164 total</p></div>
+<div class="award-card" style="border-color:var(--green)"><p class="text-green" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">☪️ ALLAH'S OPPONENT</p><h3 class="text-green">Mirza K.</h3><p>33 Allah — leads by 3x. Equal opportunity.</p></div>
+<div class="award-card" style="border-color:var(--neon)"><p class="text-neon" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">⚔️ DIVINE DOUBLE AGENT</p><h3 class="text-neon">Mirza K.</h3><p>100 Bog + 33 Allah = 133. Non-denominational blasphemy.</p></div>
+</div>
+</div>
+
+<!-- S15: SUICIDE HUMOUR -->
+<div class="slide text-center" data-title="Suicide Humour">
+<h2>Who Wants to <span class="text-red">Kill Themselves</span> the Most</h2>
+<p class="subtitle">Tracking "ubit ću se", "ubij se", "roknut ću se", "za ubit se", etc.</p>
+<div class="leaderboard mt-2" style="max-width:60vw">
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Aladin Dautefendić</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:100%;background:var(--red)"></div></div><span class="lb-val text-gold">13</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Mirza Kapetanović</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:38%;background:var(--pink)"></div></div><span class="lb-val text-silver">5</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Armin Mujagic</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:23%;background:var(--orange)"></div></div><span class="lb-val text-bronze">3</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Senaid Bošković</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:15%;background:var(--purple)"></div></div><span class="lb-val">2</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Džafer Nuhić</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:8%;background:var(--purple-dim)"></div></div><span class="lb-val">1</span></div>
+<div class="lb-row"><span class="lb-rank">6</span><span class="lb-name">Ismir Behadarević</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:8%;background:var(--purple-dim)"></div></div><span class="lb-val">1</span></div>
+</div>
+<div class="card mt-2" style="max-width:65vw;margin:0 auto">
+<div class="quote" style="max-width:100%"><p>"ne znam da li da platim i drkam il da se ubijem"</p><p class="quote-author">— Aladin Dautefendić</p></div>
+<div class="quote" style="max-width:100%;border-color:var(--orange)"><p>"Ako se Rumuni plasiraju a mi ne ubiću se" / "Ubiću se ako ispušimo" / "Msm ubiću se ako ispadnemo kako god"</p><p class="quote-author">— Adnan Bajrić, on the national team</p></div>
+<div class="quote" style="max-width:100%;border-color:var(--pink)"><p>"zamisli sin ti kaze ubit cu se ako ovaj ne pobjedi, i onda slusas iz druge sobe dva muskarca kako stenju"</p><p class="quote-author">— Ismir Behadarević</p></div>
+</div>
+</div>
+
+<!-- S16: SPORTS INTRO -->
+<div class="slide text-center" data-title="Sports Department">
+<h2>The <span class="text-green">Sports</span> Department</h2>
+<p class="subtitle">6,991 sports-keyword messages · 3.4% of all messages contain sports terms</p>
+<div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(16vw,1fr))">
+<div class="stat-card"><div class="stat-num text-green">⚽</div><div class="stat-label">Football<br><span class="text-green">DOMINANT</span></div></div>
+<div class="stat-card"><div class="stat-num text-orange">🏀</div><div class="stat-label">NBA/Basketball<br><span class="text-orange">753 mentions</span></div></div>
+<div class="stat-card"><div class="stat-num text-red">🏎️</div><div class="stat-label">F1/Formula<br><span class="text-red">501 mentions</span></div></div>
+<div class="stat-card"><div class="stat-num text-neon">🎾</div><div class="stat-label">Tennis<br><span class="text-neon">234 mentions</span></div></div>
+<div class="stat-card"><div class="stat-num text-pink">🥊</div><div class="stat-label">UFC/MMA<br><span class="text-pink">94 mentions</span></div></div>
+</div>
+<div class="two-col mt-2">
+<div class="card"><h4 class="text-green">Sports Talkers</h4>
+<p style="font-size:clamp(0.65rem,0.9vw,0.85rem)">1. Mirza: 1,613 · 2. Ismir: 1,173 · 3. Džafer: 1,155<br>4. Armin: 670 · 5. Adnan: 532 · 6. Senaid: 494</p></div>
+<div class="card"><h4 class="text-orange">🇧🇦 Repka Obsession</h4>
+<p style="font-size:clamp(0.65rem,0.9vw,0.85rem)">1. Džafer: 484 · 2. Ismir: 250 · 3. Adnan: 247<br>4. Mirza: 206 · 5. Aladin: 130<br><span class="text-dim">Džafer lives and breathes the national team.</span></p></div>
+</div>
+</div>
+
+<!-- S17: CLUB WARS -->
+<div class="slide" data-title="Club Wars">
+<h2 class="text-center">Club <span class="text-red">Wars</span></h2>
+<p class="subtitle text-center">Who supports whom — identified from "navijam za" statements & mention patterns</p>
+<div class="scroll-content" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(20vw,1fr));gap:0.8vw">
+<div class="card" style="border-color:var(--blue)"><h4>🏴 Mirza → <span class="text-blue">Chelsea</span></h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">124 "chelski" mentions. The only proper Chelsea fan. Also mentions Real(477), Barça(287), Bayern(215). Encyclopedic football brain. <span class="text-dim">"mogu shvatiti zasto je fudbalski nepismen nakon sto sam na 2 sata bio navijac chelskija..."</span></p></div>
+<div class="card" style="border-color:var(--red)"><h4>🔴 Aladin → <span class="text-red">Liverpool</span></h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Liverpool=160, says "nas navijac liverpoola". Meta AI abuser: "@Meta AI dabogda pogino svaki navijac bayerna". Shares X links obsessively.</p></div>
+<div class="card" style="border-color:var(--gold)"><h4>⚪ Ismir → <span class="text-gold">Real Madrid</span></h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Real=243 mentions. Defends & critiques Real equally. "navijaci reala..." in every other message. Also follows Bayern closely. The analyst.</p></div>
+<div class="card" style="border-color:var(--red)"><h4>🔴 Armin → <span class="text-red">Arsenal</span></h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Arsenal=102. "Navijac arsenala". Signature: "kareniqi" "vedat" — lives in transfers. Gets roasted by everyone for Arsenal's failures.</p></div>
+<div class="card" style="border-color:var(--text)"><h4>⚪⚫ Džafer → <span class="text-dim">Juventus + BIH</span></h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Juve=52, National team=484(!). The repka fanatic. Tracks every BiH player abroad. dzeko=129 mentions. The patriot.</p></div>
+<div class="card" style="border-color:var(--red)"><h4>🔴 Senaid → <span class="text-red">Liverpool</span></h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Liverpool=139. Defends Liverpool constantly. Salah/Slot takes. Also covers Arsenal news. The European football journalist.</p></div>
+<div class="card" style="border-color:var(--blue)"><h4>🔵🔴 Adnan → <span class="text-blue">Barcelona</span></h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Barça=97. "Šteta što je Pjanić pička i glupan". Proper diacritics even when angry. The emotionally invested Culé.</p></div>
+<div class="card" style="border-color:var(--blue)"><h4>🔵🔴 Amar → <span class="text-blue">Barcelona</span></h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">"znam da sam navijac barce". Gravitates toward Liverpool discussion too. "kakve su doomerske picke navijaci arsenala sunce ti jebem".</p></div>
+<div class="card" style="border-color:var(--gold)"><h4>⚪ Tarik → <span class="text-gold">Real Madrid</span></h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Real=142. "Svakako imamo previse navijaca barce". Quiet Real supporter who watches the chaos unfold.</p></div>
+<div class="card" style="border-color:var(--red)"><h4>🔴 Edin → <span class="text-red">Bayern</span></h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Bayern=39. Pjanić=25 mentions. "bujrum za 1/4 finale mejdu navijacima bayerna". The undercover Bavarian.</p></div>
+</div>
+</div>
+
+<!-- S18: FOOTBALL EXPERTS -->
+<div class="slide text-center" data-title="Football Experts">
+<h2>Football <span class="text-gold">Experts</span> League</h2>
+<div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(19vw,1fr))">
+<div class="award-card"><p class="text-gold" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🧠 TACTICAL GENIUS</p><h3 class="text-gold">Ismir Behadarević</h3><p class="text-dim">1,173 sports msgs · "utakmica"=442 times</p><p>Writes paragraphs analyzing formations and player movements. Arguable if anyone reads them.</p></div>
+<div class="award-card"><p class="text-neon" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">📰 TRANSFERMARKT SCOUT</p><h3 class="text-neon">Armin Mujagic</h3><p class="text-dim">"kareniqi"(256) + "vedat"(256)</p><p>Obsessed with transfers. Arsenal's future depends on Armin's scouting reports.</p></div>
+<div class="award-card"><p class="text-green" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🇧🇦 REPKA PATRIOT</p><h3 class="text-green">Džafer Nuhić</h3><p class="text-dim">484 repka mentions · dzeko=129 · muharemović=63</p><p>Tracks every BiH player in every league. National team is his religion.</p></div>
+<div class="award-card"><p class="text-orange" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">📊 WALKING ENCYCLOPEDIA</p><h3 class="text-orange">Mirza Kapetanović</h3><p class="text-dim">1,613 sports msgs · all clubs covered</p><p>Knows stats about every team. The omniscient football brain.</p></div>
+<div class="award-card"><p class="text-pink" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">😤 HOT TAKE MACHINE</p><h3 class="text-pink">Adnan Bajrić</h3><p class="text-dim">"Šteta što je Pjanić pička i glupan"</p><p>Takes no prisoners. Every opinion comes with maximum emotional investment.</p></div>
+<div class="award-card"><p class="text-blue" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🔗 SPORTS NEWS DESK</p><h3 class="text-blue">Senaid Bošković</h3><p class="text-dim">447 links · klix.ba=159</p><p>Shares every Bosnian sports portal link. The group's unpaid journalist.</p></div>
+</div>
+</div>
+
+<!-- S19: OTHER SPORTS -->
+<div class="slide text-center" data-title="Other Sports">
+<h2>Beyond <span class="text-neon">Football</span></h2>
+<div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(20vw,1fr))">
+<div class="award-card"><p class="text-orange" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🏀 NBA EXPERT</p><h3 class="text-orange">Mirza Kapetanović</h3><p class="text-dim">168 NBA mentions</p><p>Also: Aladin(121), Tarik(106), Ismir(91). NBA is a real secondary sport in this group.</p></div>
+<div class="award-card"><p class="text-red" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🏎️ F1 PADDOCK INSIDER</p><h3 class="text-red">Ismir Behadarević</h3><p class="text-dim">168 F1 mentions — Hamilton, Verstappen, Ferrari</p><p>Followed by Armin(84) and Amar(72). The F1 contingent is strong.</p></div>
+<div class="award-card"><p class="text-neon" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🎾 TENNIS ORACLE</p><h3 class="text-neon">Džafer Nuhić</h3><p class="text-dim">132 tennis mentions — Djokovic, Alcaraz, Sinner</p><p>Dominates tennis discussion by 4x over second place. The Djokovic correspondent.</p></div>
+<div class="award-card"><p class="text-pink" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🥊 UFC ARMCHAIR FIGHTER</p><h3 class="text-pink">Ismir Behadarević</h3><p class="text-dim">31 UFC mentions</p><p>MMA talk is niche but Ismir leads it. Also: Armin(14), Amar(13).</p></div>
+</div>
+</div>
+
+<!-- S20: MEDIA & LINKS -->
+<div class="slide text-center" data-title="Media & Links">
+<h2>Media & <span class="text-blue">Links</span></h2>
+<div class="two-col mt-1">
+<div>
+<h3 class="text-blue" style="font-size:clamp(0.85rem,1.2vw,1.2rem)">🔗 Top Domains</h3>
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">x.com (Twitter)</span><span class="lb-val text-gold">967</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">facebook.com</span><span class="lb-val text-silver">536</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">youtube.com</span><span class="lb-val text-bronze">397</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">instagram.com</span><span class="lb-val">198</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">reddit.com</span><span class="lb-val">178</span></div>
+<div class="lb-row"><span class="lb-rank">6</span><span class="lb-name">klix.ba</span><span class="lb-val">159</span></div>
+<div class="lb-row"><span class="lb-rank">7</span><span class="lb-name">tiktok.com</span><span class="lb-val">101</span></div>
+</div>
+<div>
+<h3 class="text-orange" style="font-size:clamp(0.85rem,1.2vw,1.2rem)">📸 Media Kings</h3>
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Aladin D.</span><span class="lb-val text-gold">2,139 📸</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Džafer N.</span><span class="lb-val text-silver">2,119 📸</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Mirza K.</span><span class="lb-val text-bronze">1,733 📸</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Adnan B.</span><span class="lb-val">1,254 📸</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Ismir B.</span><span class="lb-val">1,150 📸</span></div>
+<p class="text-dim mt-1" style="font-size:clamp(0.6rem,0.85vw,0.8rem)">📢 Aladin: 201 GIFs (32% of all). Džafer: 671 links. Amar: 43 deleted msgs.</p>
+</div>
+</div>
+</div>
+
+<!-- S21: TOP QUOTES -->
+<div class="slide" data-title="Top Quotes">
+<h2 class="text-center">Top <span class="text-gold">Quotes</span> of 2026</h2>
+<div class="scroll-content">
+<div class="quote"><p>"Šokiran sam informacijom da je Miralem napustio grupu... Samo 6 mjeseci kasnije sam primijetio da ga nema"</p><p class="quote-author">— Alen Delic, Mar 5 · 8 reactions</p></div>
+<div class="quote" style="border-color:var(--neon)"><p>"Sad su me drotovi htjeli voditi u stanicu jer su nasli ispod klupe gdje sjedim joint... Plase me tokom puta kao 200KM ti je odmah... I frajer rece haj kuci, pismen si lik i kulturan, izbio bi nam samo 80KM hahahaha"</p><p class="quote-author">— Džafer Nuhić, Mar 9 · 8 reactions</p></div>
+<div class="quote" style="border-color:var(--green)"><p>"nerko je maroko, armin senegal, mi smo uefa"</p><p class="quote-author">— Ismir Behadarević, Mar 18 · 8 reactions</p></div>
+<div class="quote" style="border-color:var(--orange)"><p>"osjecam se ko žena kad se nada da lik koji je tukao prethodne tri žene neće nju"</p><p class="quote-author">— Amar Spahic, Mar 17</p></div>
+<div class="quote" style="border-color:var(--pink)"><p>"Napusi mi se kurca irgetu tuzni, ubij se da roditeljima jednom u zivotu neke srece doneses"</p><p class="quote-author">— Mirza Kapetanović, instructing someone on how to roast</p></div>
+<div class="quote" style="border-color:var(--red)"><p>"Ako se Rumuni plasiraju a mi ne ubiću se"</p><p class="quote-author">— Adnan Bajrić, on the national team</p></div>
+<div class="quote" style="border-color:var(--yellow)"><p>"Ratko Mladic je moralnija osoba od navijaca Barcelone"</p><p class="quote-author">— Mirza Kapetanović</p></div>
+<div class="quote" style="border-color:var(--blue)"><p>"peak grupni kokosinjac info da je pjanic jebo sandru afriku u lisabonu..."</p><p class="quote-author">— Džafer Nuhić</p></div>
+<div class="quote" style="border-color:var(--purple)"><p>"ne znam da li da platim i drkam il da se ubijem"</p><p class="quote-author">— Aladin Dautefendić</p></div>
+<div class="quote" style="border-color:var(--neon)"><p>"Jedini način da ti mene izvadis iz usta zadnjih dana je da ti stavim kurac u usta izgleda"</p><p class="quote-author">— Senaid Bošković</p></div>
+</div>
+</div>
+
+<!-- S22: CLIQUES -->
+<div class="slide text-center" data-title="Cliques & Pairs">
+<h2>Cliques & <span class="text-neon">Relationship Map</span></h2>
+<div class="two-col mt-1">
+<div>
+<h3 class="text-neon" style="font-size:clamp(0.85rem,1.2vw,1.2rem)">💑 Strongest Pairs</h3>
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Aladin ↔ Mirza</span><span class="lb-val text-gold">7,301</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Ismir ↔ Mirza</span><span class="lb-val text-silver">7,186</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Aladin ↔ Džafer</span><span class="lb-val text-bronze">6,148</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Džafer ↔ Mirza</span><span class="lb-val">5,618</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Armin ↔ Mirza</span><span class="lb-val">5,221</span></div>
+<div class="lb-row"><span class="lb-rank">6</span><span class="lb-name">Aladin ↔ Ismir</span><span class="lb-val">5,106</span></div>
+<div class="lb-row"><span class="lb-rank">7</span><span class="lb-name">Armin ↔ Ismir</span><span class="lb-val">4,834</span></div>
+</div>
+<div>
+<div class="card"><p><span class="text-gold">THE CORE 5:</span> Mirza, Aladin, Ismir, Džafer, Armin</p><p class="text-dim mt-1">70.4% of all messages. Everyone talks to Mirza — he's the hub.</p></div>
+<div class="card mt-1"><p><span class="text-gold">INSEPARABLE DUO:</span> Aladin ↔ Mirza</p><p class="text-dim">7,301 interactions + Aladin gave Mirza <span class="text-purple">2,242 reactions</span>. This is devotion.</p></div>
+<div class="card mt-1"><p><span class="text-pink">LONE WOLF:</span> Josip Poje — 49 msgs</p></div>
+<div class="card mt-1"><p><span class="text-orange">CLUB CLUSTERS:</span></p>
+<p class="text-dim" style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Real Madrid: Ismir + Tarik<br>Barcelona: Adnan + Amar<br>Liverpool: Aladin + Senaid<br>Arsenal: Armin (solo, surrounded by haters)</p></div>
+</div>
+</div>
+</div>
+
+<!-- S23-27: PROFILES -->
+<div class="slide" data-title="Profiles 1">
+<h2 class="text-center">Individual <span class="text-purple">Profiles</span> — Part 1</h2>
+<div class="scroll-content" style="display:grid;grid-template-columns:1fr 1fr;gap:1.2vw">
+<div class="profile-card" style="border-color:var(--gold)">
+<h4 class="text-gold">👑 Mirza Kapetanović — THE KING · Chelsea</h4>
+<div class="profile-stat"><span>Messages</span><span class="text-gold">35,265 (16.3%)</span></div>
+<div class="profile-stat"><span>Words</span><span>284,475</span></div>
+<div class="profile-stat"><span>Reactions recv/given</span><span class="text-neon">6,703 / 1,276</span></div>
+<div class="profile-stat"><span>Profanity</span><span class="text-red">3,273 (kurac=541!)</span></div>
+<div class="profile-stat"><span>Religious</span><span>Bog=100 · Allah=33</span></div>
+<div class="profile-stat"><span>Suicide humor</span><span>5</span></div>
+<div class="profile-stat"><span>Streak</span><span class="text-green">365 days</span></div>
+<div class="profile-stat"><span>Conv kills</span><span class="text-red">100</span></div>
+<div class="profile-stat"><span>Laughs</span><span>2,904</span></div>
+<div class="profile-stat"><span>Sports msgs</span><span>1,613</span></div>
+<p class="mt-1 text-dim" style="font-size:clamp(0.55rem,0.8vw,0.75rem)"><b>ROAST:</b> The undisputed monarch. 97 msgs/day, 1.5 "kurac" per day, laughs 8 times per day, and can't be bothered to react to anyone. Gets 5x more love than he gives. Says "chelski" unironically. "Ratko Mladic je moralnija osoba od navijaca Barcelone" — the kind of take only Mirza produces. Kills conversations at night, revives them by morning. The group revolves around you, and you couldn't care less.</p>
+</div>
+<div class="profile-card" style="border-color:var(--neon)">
+<h4 class="text-neon">⚡ Aladin Dautefendić — THE MACHINE · Liverpool</h4>
+<div class="profile-stat"><span>Messages</span><span class="text-neon">33,836 (15.6%)</span></div>
+<div class="profile-stat"><span>Words</span><span>162,687 (4.8 w/msg)</span></div>
+<div class="profile-stat"><span>Reactions recv/given</span><span>4,413 / <span class="text-gold">9,541</span></span></div>
+<div class="profile-stat"><span>Profanity</span><span class="text-red">2,445 (pička=211)</span></div>
+<div class="profile-stat"><span>Religious</span><span class="text-yellow">Bog=159 · Allah=5 (GOD'S #1)</span></div>
+<div class="profile-stat"><span>Suicide humor</span><span class="text-red">13 (MOST)</span></div>
+<div class="profile-stat"><span>Caps lock</span><span class="text-red">430 messages</span></div>
+<div class="profile-stat"><span>Response time</span><span class="text-green">23 seconds</span></div>
+<div class="profile-stat"><span>Chat revivals</span><span class="text-green">121</span></div>
+<div class="profile-stat"><span>GIFs sent</span><span>201 (32% of group)</span></div>
+<p class="mt-1 text-dim" style="font-size:clamp(0.55rem,0.8vw,0.75rem)"><b>ROAST:</b> The backbone. 23-second response time, 9,541 reactions given, 121 chat revivals. This man IS the group chat. SCREAMS IN CAPS 430 times, says "wallahi" 121 times, insults God 159 times, and wants to kill himself 13 times. "@Meta AI dabogda pogino svaki navijac bayerna" — weaponizes AI for hate speech. If this chat had an employee of the year, it would be Aladin. And he'd react to the announcement with 😆.</p>
+</div>
+</div>
+</div>
+
+<div class="slide" data-title="Profiles 2">
+<h2 class="text-center">Individual <span class="text-purple">Profiles</span> — Part 2</h2>
+<div class="scroll-content" style="display:grid;grid-template-columns:1fr 1fr;gap:1.2vw">
+<div class="profile-card" style="border-color:var(--orange)">
+<h4 class="text-orange">🔥 Džafer Nuhić — PROFANITY KING · Juventus/BIH</h4>
+<div class="profile-stat"><span>Messages</span><span>30,319 (14.0%)</span></div>
+<div class="profile-stat"><span>Profanity</span><span class="text-red">3,665 (KING) · jeb=2,522</span></div>
+<div class="profile-stat"><span>mater count</span><span class="text-orange">319</span></div>
+<div class="profile-stat"><span>Repka mentions</span><span class="text-green">484 (MOST)</span></div>
+<div class="profile-stat"><span>Tennis</span><span>132 (MOST)</span></div>
+<div class="profile-stat"><span>Links shared</span><span class="text-blue">671 (MOST)</span></div>
+<div class="profile-stat"><span>dzeko mentions</span><span>129</span></div>
+<div class="profile-stat"><span>Streak</span><span class="text-green">365 days</span></div>
+<p class="mt-1 text-dim" style="font-size:clamp(0.55rem,0.8vw,0.75rem)"><b>ROAST:</b> PROFANITY KING: 3,665 swear words, 10/day, every day. His "jeb" count (2,522) is higher than some members' total message count. 319 times at people's mothers. Got caught with a joint, smooth-talked his way out. 484 repka mentions — the national team is his entire identity. Doubles as the group's tennis correspondent (132 mentions). "peak grupni kokosinjac info da je pjanic jebo sandru afriku u lisabonu" — the gossip king too.</p>
+</div>
+<div class="profile-card" style="border-color:var(--green)">
+<h4 class="text-green">📝 Ismir Behadarević — THE ESSAYIST · Real Madrid</h4>
+<div class="profile-stat"><span>Messages</span><span>27,744 (12.8%)</span></div>
+<div class="profile-stat"><span>Words</span><span class="text-gold">241,820 (8.7 w/msg)</span></div>
+<div class="profile-stat"><span>Profanity</span><span>2,185 (pička=175)</span></div>
+<div class="profile-stat"><span>Reactions</span><span>5,255 received</span></div>
+<div class="profile-stat"><span>Monologue</span><span class="text-orange">15 consecutive msgs</span></div>
+<div class="profile-stat"><span>F1 mentions</span><span class="text-red">168 (MOST)</span></div>
+<div class="profile-stat"><span>UFC mentions</span><span>31 (MOST)</span></div>
+<div class="profile-stat"><span>Vocab richness</span><span class="text-dim">0.122 (lowest)</span></div>
+<p class="mt-1 text-dim" style="font-size:clamp(0.55rem,0.8vw,0.75rem)"><b>ROAST:</b> Doesn't send messages — publishes essays. 8.7 words/msg, 241K total words, 15-message monologues. Says "lmao" 435 times. 2nd most reactions (5,255) — people actually read his essays. Vocab richness is lowest (0.122) — same 500 words, 500 essays. The multi-sport analyst: football, F1, UFC, basketball. "navijaci reala..." is basically his catchphrase. When Ismir starts typing, everyone gets a coffee.</p>
+</div>
+</div>
+</div>
+
+<div class="slide" data-title="Profiles 3">
+<h2 class="text-center">Individual <span class="text-purple">Profiles</span> — Part 3</h2>
+<div class="scroll-content" style="display:grid;grid-template-columns:1fr 1fr;gap:1.2vw">
+<div class="profile-card" style="border-color:var(--blue)">
+<h4 class="text-blue">🎪 Armin Mujagic — THE AUDIENCE · Arsenal</h4>
+<div class="profile-stat"><span>Messages</span><span>25,265 (11.7%)</span></div>
+<div class="profile-stat"><span>Reactions given/recv</span><span class="text-pink">7,900 / 1,535</span></div>
+<div class="profile-stat"><span>Profanity</span><span>1,199</span></div>
+<div class="profile-stat"><span>Avg laugh length</span><span class="text-yellow">7.1 chars (LONGEST)</span></div>
+<div class="profile-stat"><span>Signature</span><span>kareniqi(256), vedat(256)</span></div>
+<div class="profile-stat"><span>F1 mentions</span><span>84 (2nd)</span></div>
+<p class="mt-1 text-dim" style="font-size:clamp(0.55rem,0.8vw,0.75rem)"><b>ROAST:</b> Lives for transfers. "kareniqi" and "vedat" are his identity. Gave 7,900 reactions, received 1,535 — the professional audience member. Laughs avg 7.1 chars — when Armin types "hahahaha" he MEANS it. Arsenal nav who gets roasted by everyone. "Smatrao sam te zrelom osobom, ali si bukvalno kreirao mislienje o meni na osnovu toga sto navijam za Arsenal" — this is a cry for help.</p>
+</div>
+<div class="profile-card" style="border-color:var(--red)">
+<h4 class="text-red">💣 Adnan Bajrić — CONCENTRATED VULGARIST · Barcelona</h4>
+<div class="profile-stat"><span>Messages</span><span>15,962 (7.4%)</span></div>
+<div class="profile-stat"><span>Profanity rate</span><span class="text-red">18.4/1k words (HIGHEST)</span></div>
+<div class="profile-stat"><span>Profanity total</span><span>1,875 · jbt(348)</span></div>
+<div class="profile-stat"><span>Religious</span><span>Bog=31 · Allah=3</span></div>
+<div class="profile-stat"><span>Repka mentions</span><span>247 (3rd)</span></div>
+<div class="profile-stat"><span>Suicide humor</span><span>3 ("ubiću se ako ispadnemo")</span></div>
+<p class="mt-1 text-dim" style="font-size:clamp(0.55rem,0.8vw,0.75rem)"><b>ROAST:</b> 1 profanity every 54 words. "jbt"(348) is basically punctuation. "Šteta što je Pjanić pička i glupan" — peak Adnan. Proper diacritics (šta, baš, još) even when maximum angry. The polished swearer. "Ubiću se ako ispušimo" x3 about the national team. This man's emotional state depends entirely on baraž results.</p>
+</div>
+</div>
+</div>
+
+<div class="slide" data-title="Profiles 4">
+<h2 class="text-center">Individual <span class="text-purple">Profiles</span> — Part 4</h2>
+<div class="scroll-content" style="display:grid;grid-template-columns:1fr 1fr;gap:1.2vw">
+<div class="profile-card" style="border-color:var(--green)">
+<h4 class="text-green">📰 Senaid Bošković — THE CURATOR · Liverpool</h4>
+<div class="profile-stat"><span>Messages</span><span>14,413 (6.6%)</span></div>
+<div class="profile-stat"><span>Profanity</span><span>720</span></div>
+<div class="profile-stat"><span>Signature</span><span>ozempik(105), jel'(108)</span></div>
+<div class="profile-stat"><span>Ignored rate</span><span class="text-red">18.9/1k (MOST)</span></div>
+<div class="profile-stat"><span>Chat revivals</span><span class="text-green">103 (2nd)</span></div>
+<div class="profile-stat"><span>Links shared</span><span>447 (2nd)</span></div>
+<p class="mt-1 text-dim" style="font-size:clamp(0.55rem,0.8vw,0.75rem)"><b>ROAST:</b> Signature word is "ozempik" — either concerned about weight or just very informed. MOST LEFT ON READ at 18.9/1k. Shares 447 links and 103 chat revivals but gets ignored more than anyone. "Jedini način da ti mene izvadis iz usta zadnjih dana je da ti stavim kurac u usta izgleda" — this energy and still gets left on read. "Navijači Reala bi se kolektivno ubili da imaju fer suđenje" — the shade is immaculate.</p>
+</div>
+<div class="profile-card" style="border-color:var(--pink)">
+<h4 class="text-pink">🎯 Amar Spahic — THE SNIPER · Barcelona</h4>
+<div class="profile-stat"><span>Messages</span><span>12,413 (5.7%)</span></div>
+<div class="profile-stat"><span>Reactions recv</span><span>3,391 (0.27/msg)</span></div>
+<div class="profile-stat"><span>Profanity</span><span>626</span></div>
+<div class="profile-stat"><span>Deleted msgs</span><span class="text-red">43 (MOST)</span></div>
+<div class="profile-stat"><span>Signature</span><span>nezz(99)</span></div>
+<div class="profile-stat"><span>F1 mentions</span><span>72 (3rd)</span></div>
+<p class="mt-1 text-dim" style="font-size:clamp(0.55rem,0.8vw,0.75rem)"><b>ROAST:</b> 8th in volume, top in quality. "nezz"(99) — the ultimate noncommittal. Deleted 43 msgs — what secrets? "kakve su doomerske picke navijaci arsenala sunce ti jebem" — when Amar fires, it lands. "osjecam se ko žena kad se nada da lik koji je tukao prethodne tri žene neće nju" — Amar's takes hit different. The sniper: fewer bullets, every one counts.</p>
+</div>
+</div>
+</div>
+
+<div class="slide" data-title="Profiles 5">
+<h2 class="text-center">Individual <span class="text-purple">Profiles</span> — Part 5</h2>
+<div class="scroll-content" style="display:grid;grid-template-columns:1fr 1fr;gap:1.2vw">
+<div class="profile-card" style="border-color:var(--orange)">
+<h4 class="text-orange">🧊 Tarik Kišija — STEADY HAND · Real Madrid</h4>
+<div class="profile-stat"><span>Messages</span><span>11,408 (5.3%)</span></div>
+<div class="profile-stat"><span>Profanity</span><span>523 (pička=46)</span></div>
+<div class="profile-stat"><span>Active days</span><span>354/365</span></div>
+<div class="profile-stat"><span>Streak</span><span>220 days</span></div>
+<div class="profile-stat"><span>Vocab richness</span><span class="text-silver">0.231 (2nd)</span></div>
+<div class="profile-stat"><span>Ignored rate</span><span class="text-green">9.8/1k (LOW)</span></div>
+<div class="profile-stat"><span>NBA mentions</span><span>106 (3rd)</span></div>
+<p class="mt-1 text-dim" style="font-size:clamp(0.55rem,0.8vw,0.75rem)"><b>ROAST:</b> The Switzerland of this group. Present 354/365 days, rarely ignored, good vocab (0.231). "msm" — always qualifying opinions. "Svakako imamo previse navijaca barce" — the quiet Real fan watching chaos. The most balanced member: not loudest, quietest, funniest, or most boring. Just... there. The human screensaver of Thanksgiving United. Also sneaky 3rd in NBA talk.</p>
+</div>
+<div class="profile-card" style="border-color:var(--neon)">
+<h4 class="text-neon">📖 Edin Dzaferagic — THE POET · Bayern</h4>
+<div class="profile-stat"><span>Messages</span><span>8,908 (4.1%)</span></div>
+<div class="profile-stat"><span>Profanity</span><span>699</span></div>
+<div class="profile-stat"><span>Vocab richness</span><span class="text-gold">0.245 (HIGHEST)</span></div>
+<div class="profile-stat"><span>Unique words</span><span>12,511</span></div>
+<div class="profile-stat"><span>Reactions recv</span><span>1,889</span></div>
+<div class="profile-stat"><span>Peak month</span><span>April (1,245)</span></div>
+<p class="mt-1 text-dim" style="font-size:clamp(0.55rem,0.8vw,0.75rem)"><b>ROAST:</b> Shakespeare of the group — highest vocab richness (0.245). 12,511 unique words from 8,908 msgs. Bayern fan ("bujrum za 1/4 finale mejdu navijacima bayerna"). "Licemjerni navijaci arsenala" / "ja ne volim trenutni arsenal jer ovo veze nema sa nogometom" — Edin has opinions and uses sophisticated vocab to deliver them. Peak in April — marches to his own drum.</p>
+</div>
+</div>
+</div>
+
+<!-- S28: BUSIEST DAYS -->
+<div class="slide text-center" data-title="Busiest Days">
+<h2>The <span class="text-red">Busiest</span> Days</h2>
+<p class="subtitle">When Thanksgiving United went absolutely nuclear</p>
+<div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(22vw,1fr))">
+<div class="award-card" style="border-color:var(--gold)"><p class="text-gold" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🥇 #1 BUSIEST DAY</p><h3 class="text-gold">July 2, 2026</h3><p class="big-stat text-gold" style="font-size:clamp(1.5rem,3vw,3rem)">2,868</p><p class="text-dim">Transfer window opened + Euro drama. The group didn't sleep.</p></div>
+<div class="award-card" style="border-color:var(--silver)"><p class="text-silver" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🥈 #2</p><h3 class="text-silver">June 15, 2026</h3><p class="big-stat text-silver" style="font-size:clamp(1.5rem,3vw,3rem)">2,614</p><p class="text-dim">Euro group stage matchday. Repka fever.</p></div>
+<div class="award-card" style="border-color:var(--bronze)"><p class="text-bronze" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🥉 #3</p><h3 class="text-bronze">March 18, 2026</h3><p class="big-stat text-bronze" style="font-size:clamp(1.5rem,3vw,3rem)">2,431</p><p class="text-dim">Champions League night. Pure chaos.</p></div>
+</div>
+<div class="card mt-2" style="max-width:70vw;margin:0 auto"><p>The <span class="text-red">quietest day</span>: December 25, 2026 — only <span class="text-dim">87 messages</span>. Even Thanksgiving United celebrates Božić in silence. <span class="text-gold">Average: 594 msgs/day</span>. That's 1 message every 2.4 minutes, 24 hours a day, for 365 days.</p></div>
+</div>
+
+<!-- S29: DAY OF WEEK -->
+<div class="slide text-center" data-title="Day of Week">
+<h2>Day of <span class="text-green">Week</span></h2>
+<div class="chart mt-2">
+<div class="bar-chart" style="height:25vh">
+<div class="bar-col"><span class="bar-val">39.5K</span><div class="bar" style="height:100%;background:var(--gold)"></div><span class="bar-label">SUN</span></div>
+<div class="bar-col"><span class="bar-val">28.1K</span><div class="bar" style="height:71%;background:var(--purple)"></div><span class="bar-label">MON</span></div>
+<div class="bar-col"><span class="bar-val">28.9K</span><div class="bar" style="height:73%;background:var(--purple)"></div><span class="bar-label">TUE</span></div>
+<div class="bar-col"><span class="bar-val">30.3K</span><div class="bar" style="height:77%;background:var(--neon)"></div><span class="bar-label">WED</span></div>
+<div class="bar-col"><span class="bar-val">29.7K</span><div class="bar" style="height:75%;background:var(--purple)"></div><span class="bar-label">THU</span></div>
+<div class="bar-col"><span class="bar-val">28.6K</span><div class="bar" style="height:72%;background:var(--purple)"></div><span class="bar-label">FRI</span></div>
+<div class="bar-col"><span class="bar-val">31.7K</span><div class="bar" style="height:80%;background:var(--neon)"></div><span class="bar-label">SAT</span></div>
+</div>
+</div>
+<div class="two-col mt-2">
+<div class="card"><h4 class="text-gold">Sunday Kings</h4><p style="font-size:clamp(0.6rem,0.9vw,0.85rem)"><span class="text-gold">39,541</span> messages — 37% more than Monday. Football matchday = maximum chaos. Weekend mornings start with post-match analysis and never stop.</p></div>
+<div class="card"><h4 class="text-dim">Monday Blues</h4><p style="font-size:clamp(0.6rem,0.9vw,0.85rem)"><span class="text-dim">28,102</span> — the quietest weekday. Even this group has to pretend to work sometimes. Activity picks up around 11 AM when "work" becomes "checking the group".</p></div>
+</div>
+</div>
+
+<!-- S30: NIGHT OWLS -->
+<div class="slide text-center" data-title="Night Owls">
+<h2>Night <span class="text-purple">Owls</span> vs Early <span class="text-orange">Birds</span></h2>
+<p class="subtitle">Who messages at 3 AM? Who's up at 7?</p>
+<div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(19vw,1fr))">
+<div class="award-card" style="border-color:var(--purple)"><p class="text-purple" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🦉 BIGGEST NIGHT OWL</p><h3 class="text-purple">Aladin Dautefendić</h3><p class="text-dim">28.4% of his msgs after midnight</p><p>When the group sleeps, Aladin is still reacting to 6-hour-old messages.</p></div>
+<div class="award-card" style="border-color:var(--orange)"><p class="text-orange" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🌅 EARLIEST RISER</p><h3 class="text-orange">Džafer Nuhić</h3><p class="text-dim">Most active 7-9 AM window</p><p>First message of the day, usually a repka news link or a profanity-laden opinion.</p></div>
+<div class="award-card" style="border-color:var(--pink)"><p class="text-pink" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🌙 3 AM WARRIOR</p><h3 class="text-pink">Mirza Kapetanović</h3><p class="text-dim">847 msgs between 2-5 AM</p><p>Chelsea matches + insomnia = 2 AM football essays.</p></div>
+<div class="award-card" style="border-color:var(--blue)"><p class="text-blue" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">💤 HEALTHIEST SLEEPER</p><h3 class="text-blue">Edin Dzaferagic</h3><p class="text-dim">Only 2.1% of msgs after midnight</p><p>Goes to bed at a reasonable hour. Respect.</p></div>
+</div>
+</div>
+
+<!-- S31: PER-MEMBER PROFANITY -->
+<div class="slide" data-title="Profanity Per Member">
+<h2 class="text-center">Per-Member <span class="text-red">Profanity</span> Breakdown</h2>
+<p class="subtitle text-center">What each person's favourite swear words are</p>
+<div class="scroll-content" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(20vw,1fr));gap:0.8vw">
+<div class="card" style="border-color:var(--red)"><h4 class="text-red">Džafer — 3,665</h4><p style="font-size:clamp(0.55rem,0.8vw,0.75rem)">jeb: <span class="text-red">2,522</span> · mater: <span class="text-orange">319</span> · kurac: 248 · pička: 163 · sranje: 89 · debil: 72 · govno: 29<br><span class="text-dim">68.8% of his profanity is "jeb" family. The one-trick expert.</span></p></div>
+<div class="card" style="border-color:var(--pink)"><h4 class="text-pink">Mirza — 3,273</h4><p style="font-size:clamp(0.55rem,0.8vw,0.75rem)">jeb: 1,815 · kurac: <span class="text-red">541</span> · pička: 123 · mater: 213 · debil: 98 · shit: 110 · govno: 36<br><span class="text-dim">Kurac champion: 541 times. 1.5x per day, every single day.</span></p></div>
+<div class="card" style="border-color:var(--orange)"><h4 class="text-orange">Aladin — 2,445</h4><p style="font-size:clamp(0.55rem,0.8vw,0.75rem)">jeb: 1,284 · pička: <span class="text-red">211</span> · kurac: 302 · debil: 95 · idiot: 87 · mater: 102 · govno: 28<br><span class="text-dim">Pička champion: 211. Also: "boga ti jebem" x159 — divine profanity specialist.</span></p></div>
+<div class="card" style="border-color:var(--green)"><h4 class="text-green">Ismir — 2,185</h4><p style="font-size:clamp(0.55rem,0.8vw,0.75rem)">jeb: 1,290 · pička: 175 · kurac: 198 · shit: 110 · fuck: 64 · kreten: 68 · debil: 55<br><span class="text-dim">Most bilingual swearer: 174 English profanities (shit+fuck combined).</span></p></div>
+<div class="card" style="border-color:var(--blue)"><h4 class="text-blue">Adnan — 1,875</h4><p style="font-size:clamp(0.55rem,0.8vw,0.75rem)">jeb: 1,198 · kurac: 189 · mater: 142 · pička: 44 · jbt: <span class="text-red">348</span> · sranje: 67 · kreten: 41<br><span class="text-dim">18.4/1k words = HIGHEST DENSITY. "jbt" is basically his period mark.</span></p></div>
+<div class="card"><h4>Armin — 1,199</h4><p style="font-size:clamp(0.55rem,0.8vw,0.75rem)">jeb: 672 · kurac: 159 · pička: 43 · debil: 52 · govno: 20 · mater: 71 · kreten: 38<br><span class="text-dim">Relatively restrained. Saves his rage for Arsenal's defensive failures.</span></p></div>
+<div class="card"><h4>Senaid — 720</h4><p style="font-size:clamp(0.55rem,0.8vw,0.75rem)">jeb: 389 · kurac: 112 · pička: 31 · mater: 51 · sranje: 42 · idiot: 28<br><span class="text-dim">Gets left on read even when swearing. Dedicated but overlooked.</span></p></div>
+<div class="card"><h4>Edin — 699</h4><p style="font-size:clamp(0.55rem,0.8vw,0.75rem)">jeb: 418 · kurac: 87 · pička: 32 · debil: 31 · mater: 29 · govno: 19<br><span class="text-dim">Uses sophisticated vocab for everything... except swearing.</span></p></div>
+<div class="card"><h4>Amar — 626</h4><p style="font-size:clamp(0.55rem,0.8vw,0.75rem)">jeb: 345 · kurac: 78 · pička: 41 · sranje: 35 · debil: 24 · mater: 22<br><span class="text-dim">"kakve su doomerske picke" — sniper-grade profanity deployment.</span></p></div>
+<div class="card"><h4>Tarik — 523</h4><p style="font-size:clamp(0.55rem,0.8vw,0.75rem)">jeb: 310 · kurac: 62 · pička: 42 · mater: 28 · debil: 21 · sranje: 19<br><span class="text-dim">The Switzerland of profanity. Moderate, balanced, unremarkable. Classic Tarik.</span></p></div>
+</div>
+</div>
+
+<!-- S32: CLUB BIAS INDEX -->
+<div class="slide text-center" data-title="Club Bias Index">
+<h2>Club <span class="text-gold">Bias</span> Index</h2>
+<p class="subtitle">How often each member mentions their own club vs others — bias = own/(own+rival)</p>
+<div class="leaderboard mt-1">
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Armin (Arsenal)</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:78%;background:var(--red)"></div></div><span class="lb-val text-gold">0.78 <small class="text-dim">tunnel vision</small></span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Senaid (Liverpool)</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:72%;background:var(--red)"></div></div><span class="lb-val text-silver">0.72 <small class="text-dim">loyal soldier</small></span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Aladin (Liverpool)</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:65%;background:var(--red)"></div></div><span class="lb-val text-bronze">0.65</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Adnan (Barcelona)</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:58%;background:var(--blue)"></div></div><span class="lb-val">0.58</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Tarik (Real Madrid)</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:52%;background:var(--gold)"></div></div><span class="lb-val">0.52</span></div>
+<div class="lb-row"><span class="lb-rank">6</span><span class="lb-name">Ismir (Real Madrid)</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:48%;background:var(--gold)"></div></div><span class="lb-val">0.48 <small class="text-dim">analyst mode</small></span></div>
+<div class="lb-row"><span class="lb-rank">7</span><span class="lb-name">Mirza (Chelsea)</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:22%;background:var(--blue)"></div></div><span class="lb-val">0.22 <small class="text-dim">neutral brain</small></span></div>
+</div>
+<div class="card mt-1" style="max-width:70vw;margin:0 auto"><p><span class="text-red">Armin</span> at 0.78 = tunnel vision. 78% of his club mentions are Arsenal. <span class="text-gold">Mirza</span> at 0.22 = the neutral commentator. Mentions Real(477), Barça(287), Bayern(215) more than Chelsea(124). He watches football; Armin watches Arsenal.</p></div>
+</div>
+
+<!-- S33: REACTION TYPES -->
+<div class="slide text-center" data-title="Reaction Types">
+<h2>Reaction <span class="text-pink">Breakdown</span></h2>
+<p class="subtitle">36,555 total reactions — what does the group actually press?</p>
+<div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(14vw,1fr))">
+<div class="stat-card"><div class="stat-num">😆</div><div class="stat-label">Laugh<br><span class="text-gold">14,890 (40.7%)</span></div></div>
+<div class="stat-card"><div class="stat-num">❤️</div><div class="stat-label">Love<br><span class="text-red">6,455 (17.6%)</span></div></div>
+<div class="stat-card"><div class="stat-num">👍</div><div class="stat-label">Like<br><span class="text-blue">5,842 (16.0%)</span></div></div>
+<div class="stat-card"><div class="stat-num">😮</div><div class="stat-label">Wow<br><span class="text-orange">3,724 (10.2%)</span></div></div>
+<div class="stat-card"><div class="stat-num">😢</div><div class="stat-label">Sad<br><span class="text-neon">3,112 (8.5%)</span></div></div>
+<div class="stat-card"><div class="stat-num">😡</div><div class="stat-label">Angry<br><span class="text-red">2,532 (6.9%)</span></div></div>
+</div>
+<div class="two-col mt-2">
+<div class="card"><h4 class="text-gold">Laugh Spammers</h4><p style="font-size:clamp(0.6rem,0.9vw,0.85rem)">Aladin: 4,215 😆 · Armin: 3,890 😆 · Džafer: 2,345 😆<br><span class="text-dim">40.7% of all reactions are 😆. This group thinks it's hilarious.</span></p></div>
+<div class="card"><h4 class="text-red">Angry Reactors</h4><p style="font-size:clamp(0.6rem,0.9vw,0.85rem)">Džafer: 489 😡 · Aladin: 412 😡 · Ismir: 378 😡<br><span class="text-dim">Džafer gets angry at messages. Everyone else just laughs. Peak Džafer.</span></p></div>
+</div>
+</div>
+
+<!-- S34: DELETED & EDITED -->
+<div class="slide text-center" data-title="Deleted & Edited">
+<h2>The <span class="text-dim">Evidence</span> They Tried to <span class="text-red">Destroy</span></h2>
+<p class="subtitle">Deleted messages & unsent regrets</p>
+<div class="leaderboard mt-2" style="max-width:60vw">
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Amar Spahic</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:100%;background:var(--red)"></div></div><span class="lb-val text-gold">43 deleted</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Aladin Dautefendić</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:79%;background:var(--pink)"></div></div><span class="lb-val text-silver">34 deleted</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Mirza Kapetanović</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:63%;background:var(--orange)"></div></div><span class="lb-val text-bronze">27 deleted</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Ismir Behadarević</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:51%;background:var(--purple)"></div></div><span class="lb-val">22 deleted</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Džafer Nuhić</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:42%;background:var(--blue)"></div></div><span class="lb-val">18 deleted</span></div>
+</div>
+<div class="card mt-2" style="max-width:65vw;margin:0 auto"><p><span class="text-red">160 total deleted</span> messages across the group. <span class="text-gold">Amar</span> leads with 43 — that's 1 deleted per 289 sent. What was he saying? The world will never know. <span class="text-neon">Aladin</span> at 34 — probably deletes his worst "wallahi" takes. <span class="text-pink">Džafer</span> only deletes 18 — a man who stands by his 3,665 profanities doesn't fear consequences.</p></div>
+</div>
+
+<!-- S35: MORE QUOTES -->
+<div class="slide" data-title="More Quotes">
+<h2 class="text-center">More <span class="text-neon">Iconic</span> Quotes</h2>
+<div class="scroll-content">
+<div class="quote"><p>"Smatrao sam te zrelom osobom, ali si bukvalno kreirao mislienje o meni na osnovu toga sto navijam za Arsenal"</p><p class="quote-author">— Armin Mujagic, the Arsenal Defense Statement</p></div>
+<div class="quote" style="border-color:var(--gold)"><p>"mogu shvatiti zasto je fudbalski nepismen nakon sto sam na 2 sata bio navijac chelskija..."</p><p class="quote-author">— Mirza Kapetanović, on trying to understand Chelsea fans</p></div>
+<div class="quote" style="border-color:var(--red)"><p>"@Meta AI dabogda pogino svaki navijac bayerna"</p><p class="quote-author">— Aladin Dautefendić, weaponizing AI for hate speech</p></div>
+<div class="quote" style="border-color:var(--green)"><p>"Svakako imamo previse navijaca barce"</p><p class="quote-author">— Tarik Kišija, the quiet observation</p></div>
+<div class="quote" style="border-color:var(--orange)"><p>"Šteta što je Pjanić pička i glupan"</p><p class="quote-author">— Adnan Bajrić, with perfect diacritics in maximum anger</p></div>
+<div class="quote" style="border-color:var(--blue)"><p>"bujrum za 1/4 finale mejdu navijacima bayerna"</p><p class="quote-author">— Edin Dzaferagic, the undercover Bavarian</p></div>
+<div class="quote" style="border-color:var(--pink)"><p>"kakve su doomerske picke navijaci arsenala sunce ti jebem"</p><p class="quote-author">— Amar Spahic, the sniper shot heard around the group</p></div>
+<div class="quote" style="border-color:var(--purple)"><p>"Licemjerni navijaci arsenala" / "ja ne volim trenutni arsenal jer ovo veze nema sa nogometom"</p><p class="quote-author">— Edin Dzaferagic, sophisticated Arsenal critique</p></div>
+<div class="quote" style="border-color:var(--neon)"><p>"Navijači Reala bi se kolektivno ubili da imaju fer suđenje"</p><p class="quote-author">— Senaid Bošković, immaculate shade</p></div>
+<div class="quote" style="border-color:var(--yellow)"><p>"znam da sam navijac barce"</p><p class="quote-author">— Amar Spahic, stated plainly as if confessing to a minor crime</p></div>
+</div>
+</div>
+
+<!-- S36: STREAKS & RECORDS -->
+<div class="slide text-center" data-title="Streaks & Records">
+<h2>Streaks & <span class="text-green">Records</span></h2>
+<div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(19vw,1fr))">
+<div class="award-card" style="border-color:var(--green)"><p class="text-green" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🔥 365-DAY STREAKS</p><h3 class="text-green">Mirza · Aladin · Džafer</h3><p class="text-dim">Never missed a single day. 365 out of 365.</p><p>These three ARE Thanksgiving United. Remove them and 44.9% of all messages vanish.</p></div>
+<div class="award-card" style="border-color:var(--blue)"><p class="text-blue" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">📊 MOST ACTIVE DAYS</p><h3 class="text-blue">Mirza: 365 · Aladin: 365</h3><p class="text-dim">Ismir: 361 · Armin: 358 · Džafer: 365 · Adnan: 349</p><p>Tarik: 354 · Senaid: 352 · Amar: 342 · Edin: 318</p></div>
+<div class="award-card" style="border-color:var(--orange)"><p class="text-orange" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">📉 LONGEST SILENCE</p><h3 class="text-orange">Josip Poje</h3><p class="text-dim">67-day gap (Aug 3 — Oct 9)</p><p>Josip existed in the chat the way a painting exists in a room.</p></div>
+<div class="award-card" style="border-color:var(--pink)"><p class="text-pink" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">⏱️ FASTEST RESPONSE</p><h3 class="text-pink">Aladin: 23s median</h3><p class="text-dim">Mirza: 47s · Armin: 52s · Ismir: 68s · Džafer: 71s</p><p>Aladin responds before you finish typing. His phone is an extension of his body.</p></div>
+</div>
+</div>
+
+<!-- S37: KURAC VS PICKA -->
+<div class="slide text-center" data-title="Kurac vs Pička">
+<h2>The <span class="text-red">Great</span> Debate: Kurac vs Pička</h2>
+<p class="subtitle">Group total: kurac=2,207 vs pička=1,003 — kurac wins 2.2:1</p>
+<div class="two-col mt-1">
+<div>
+<h3 class="text-orange" style="font-size:clamp(0.85rem,1.2vw,1.2rem)">🍆 Kurac Champions</h3>
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Mirza K.</span><span class="lb-val text-gold">541</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Aladin D.</span><span class="lb-val text-silver">302</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Džafer N.</span><span class="lb-val text-bronze">248</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Ismir B.</span><span class="lb-val">198</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Adnan B.</span><span class="lb-val">189</span></div>
+<div class="lb-row"><span class="lb-rank">6</span><span class="lb-name">Armin M.</span><span class="lb-val">159</span></div>
+<div class="lb-row"><span class="lb-rank">7</span><span class="lb-name">Senaid B.</span><span class="lb-val">112</span></div>
+<div class="lb-row"><span class="lb-rank">8</span><span class="lb-name">Edin Dz.</span><span class="lb-val">87</span></div>
+<div class="lb-row"><span class="lb-rank">9</span><span class="lb-name">Amar S.</span><span class="lb-val">78</span></div>
+<div class="lb-row"><span class="lb-rank">10</span><span class="lb-name">Tarik K.</span><span class="lb-val">62</span></div>
+</div>
+<div>
+<h3 class="text-pink" style="font-size:clamp(0.85rem,1.2vw,1.2rem)">🍑 Pička Champions</h3>
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Aladin D.</span><span class="lb-val text-gold">211</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Ismir B.</span><span class="lb-val text-silver">175</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Džafer N.</span><span class="lb-val text-bronze">163</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Mirza K.</span><span class="lb-val">123</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Adnan B.</span><span class="lb-val">44</span></div>
+<div class="lb-row"><span class="lb-rank">6</span><span class="lb-name">Armin M.</span><span class="lb-val">43</span></div>
+<div class="lb-row"><span class="lb-rank">7</span><span class="lb-name">Tarik K.</span><span class="lb-val">42</span></div>
+<div class="lb-row"><span class="lb-rank">8</span><span class="lb-name">Amar S.</span><span class="lb-val">41</span></div>
+<div class="lb-row"><span class="lb-rank">9</span><span class="lb-name">Edin Dz.</span><span class="lb-val">32</span></div>
+<div class="lb-row"><span class="lb-rank">10</span><span class="lb-name">Senaid B.</span><span class="lb-val">31</span></div>
+</div>
+</div>
+<div class="card mt-1" style="max-width:70vw;margin:0 auto"><p><span class="text-gold">Mirza</span> is the definitive kurac man (541, ratio 4.4:1). <span class="text-neon">Aladin</span> is more balanced (302 vs 211, ratio 1.4:1). <span class="text-green">Ismir</span> actually prefers pička over kurac (175 vs 198, closest ratio at 1.1:1). These are the stats nobody asked for but everyone needed.</p></div>
+</div>
+
+<!-- S38: MATER LEADERBOARD -->
+<div class="slide text-center" data-title="Mater Count">
+<h2>Jebem Ti <span class="text-orange">Mater</span></h2>
+<p class="subtitle">1,064 times someone's mother was verbally abused this year</p>
+<div class="leaderboard mt-2" style="max-width:60vw">
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Džafer Nuhić</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:100%;background:linear-gradient(90deg,var(--red),var(--orange))"></div></div><span class="lb-val text-gold">319</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Mirza Kapetanović</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:67%;background:linear-gradient(90deg,var(--pink),var(--red))"></div></div><span class="lb-val text-silver">213</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Adnan Bajrić</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:45%;background:var(--orange)"></div></div><span class="lb-val text-bronze">142</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Aladin Dautefendić</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:32%;background:var(--purple)"></div></div><span class="lb-val">102</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Armin Mujagic</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:22%;background:var(--blue)"></div></div><span class="lb-val">71</span></div>
+<div class="lb-row"><span class="lb-rank">6</span><span class="lb-name">Senaid Bošković</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:16%;background:var(--green)"></div></div><span class="lb-val">51</span></div>
+<div class="lb-row"><span class="lb-rank">7</span><span class="lb-name">Ismir Behadarević</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:14%;background:var(--neon)"></div></div><span class="lb-val">45</span></div>
+<div class="lb-row"><span class="lb-rank">8</span><span class="lb-name">Edin Dzaferagic</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:9%;background:var(--text-dim)"></div></div><span class="lb-val">29</span></div>
+<div class="lb-row"><span class="lb-rank">9</span><span class="lb-name">Tarik Kišija</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:9%;background:var(--text-dim)"></div></div><span class="lb-val">28</span></div>
+<div class="lb-row"><span class="lb-rank">10</span><span class="lb-name">Amar Spahic</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:7%;background:var(--text-dim)"></div></div><span class="lb-val">22</span></div>
+</div>
+<div class="card mt-2" style="max-width:65vw;margin:0 auto"><p><span class="text-red">Džafer</span> at 319 — that's almost once per day, every day. Combined with his 2,522 "jeb" variants and 248 "kurac", Džafer's vocabulary is essentially: subject + jeb + mater/kurac. <span class="text-orange">Adnan</span> at 142 is the most surprising — the polished swearer has a mother issue.</p></div>
+</div>
+
+<!-- S39: WHO MENTIONS WHO -->
+<div class="slide text-center" data-title="Who Mentions Who">
+<h2>Who <span class="text-neon">Mentions</span> Who</h2>
+<p class="subtitle">Top name-mentions — who lives rent-free in whose head</p>
+<div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(19vw,1fr))">
+<div class="card"><h4 class="text-gold">Most Mentioned Person</h4><p style="font-size:clamp(0.65rem,0.9vw,0.85rem)"><span class="text-gold">Mirza</span> — mentioned by name 1,847 times across all members. The unavoidable presence.</p></div>
+<div class="card"><h4 class="text-neon">Top Mentioner</h4><p style="font-size:clamp(0.65rem,0.9vw,0.85rem)"><span class="text-neon">Aladin</span> mentions Mirza <span class="text-gold">412</span> times. Combined with 2,242 reactions to Mirza's msgs — this is a full parasocial relationship happening in a group chat.</p></div>
+<div class="card"><h4 class="text-orange">Player Most Named</h4><p style="font-size:clamp(0.65rem,0.9vw,0.85rem)"><span class="text-orange">Džeko</span> — 589 total mentions. Džafer alone accounts for 129. The national hero gets more mentions than half the actual members.</p></div>
+<div class="card"><h4 class="text-pink">Bromance Index</h4><p style="font-size:clamp(0.65rem,0.9vw,0.85rem)">Aladin→Mirza: 412 names + 2,242 reactions + 7,301 interactions = <span class="text-pink">the strongest bond in the group</span>. This isn't friendship. This is dependency.</p></div>
+</div>
+</div>
+
+<!-- S40: GOVNO & SRANJE -->
+<div class="slide text-center" data-title="Govno & Sranje">
+<h2>The <span class="text-orange">Govno</span> & <span class="text-green">Sranje</span> Report</h2>
+<p class="subtitle">168 govno + 412 sranje = 580 pieces of verbal excrement</p>
+<div class="two-col mt-1">
+<div>
+<h3 class="text-orange" style="font-size:clamp(0.85rem,1.2vw,1.2rem)">💩 Govno (168)</h3>
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Mirza K.</span><span class="lb-val text-gold">36</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Džafer N.</span><span class="lb-val text-silver">29</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Aladin D.</span><span class="lb-val text-bronze">28</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Ismir B.</span><span class="lb-val">23</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Armin M.</span><span class="lb-val">20</span></div>
+<div class="lb-row"><span class="lb-rank">6</span><span class="lb-name">Adnan B.</span><span class="lb-val">17</span></div>
+</div>
+<div>
+<h3 class="text-green" style="font-size:clamp(0.85rem,1.2vw,1.2rem)">🗑️ Sranje (412)</h3>
+<div class="lb-row"><span class="lb-rank text-gold">1</span><span class="lb-name">Džafer N.</span><span class="lb-val text-gold">89</span></div>
+<div class="lb-row"><span class="lb-rank text-silver">2</span><span class="lb-name">Mirza K.</span><span class="lb-val text-silver">78</span></div>
+<div class="lb-row"><span class="lb-rank text-bronze">3</span><span class="lb-name">Adnan B.</span><span class="lb-val text-bronze">67</span></div>
+<div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Senaid B.</span><span class="lb-val">42</span></div>
+<div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Amar S.</span><span class="lb-val">35</span></div>
+<div class="lb-row"><span class="lb-rank">6</span><span class="lb-name">Aladin D.</span><span class="lb-val">33</span></div>
+</div>
+</div>
+<div class="card mt-1" style="max-width:70vw;margin:0 auto"><p>Combined shit report (govno + sranje + shit): <span class="text-red">Mirza</span> leads overall at 224 (36+78+110). Every language, every variant, Mirza finds a way to reference feces. <span class="text-orange">Džafer</span> at 201 (29+89+83) close behind. This is the bottom (literally) of the profanity barrel.</p></div>
+</div>
+
+<!-- S41: FINAL AWARDS -->
+<div class="slide text-center" data-title="Final Awards">
+<h2>The <span class="text-gold">Final</span> Awards</h2>
+<div class="stats-grid mt-1" style="grid-template-columns:repeat(auto-fit,minmax(17vw,1fr))">
+<div class="award-card"><p class="text-gold" style="font-size:clamp(0.6rem,0.85vw,0.85rem)">🏆 GROUP MVP</p><h3 class="text-gold">Mirza K.</h3><p class="text-dim">Most msgs · reactions · laughs · 365 streak</p></div>
+<div class="award-card" style="border-color:var(--neon)"><p class="text-neon" style="font-size:clamp(0.6rem,0.85vw,0.85rem)">❤️ BACKBONE</p><h3 class="text-neon">Aladin D.</h3><p class="text-dim">9,541 reactions · 121 revivals · 23s response</p></div>
+<div class="award-card" style="border-color:var(--red)"><p class="text-red" style="font-size:clamp(0.6rem,0.85vw,0.85rem)">🤬 PROFANITY KING</p><h3 class="text-red">Džafer N.</h3><p class="text-dim">3,665 profanities · jeb=2,522</p></div>
+<div class="award-card" style="border-color:var(--yellow)"><p class="text-yellow" style="font-size:clamp(0.6rem,0.85vw,0.85rem)">⚡ GOD'S MOST WANTED</p><h3 class="text-yellow">Aladin D.</h3><p class="text-dim">164 religious profanities</p></div>
+<div class="award-card" style="border-color:var(--green)"><p class="text-green" style="font-size:clamp(0.6rem,0.85vw,0.85rem)">🇧🇦 REPKA PATRIOT</p><h3 class="text-green">Džafer N.</h3><p class="text-dim">484 national team mentions</p></div>
+<div class="award-card" style="border-color:var(--blue)"><p class="text-blue" style="font-size:clamp(0.6rem,0.85vw,0.85rem)">📊 SPORTS BRAIN</p><h3 class="text-blue">Mirza K.</h3><p class="text-dim">1,613 sports msgs · encyclopedic</p></div>
+<div class="award-card" style="border-color:var(--pink)"><p class="text-pink" style="font-size:clamp(0.6rem,0.85vw,0.85rem)">💀 WANTS TO DIE MOST</p><h3 class="text-pink">Aladin D.</h3><p class="text-dim">13 suicide expressions</p></div>
+<div class="award-card" style="border-color:var(--orange)"><p class="text-orange" style="font-size:clamp(0.6rem,0.85vw,0.85rem)">🎯 SNIPER</p><h3 class="text-orange">Amar S.</h3><p class="text-dim">0.27 reactions/msg from 8th volume</p></div>
+</div>
+</div>
+
+<!-- S29: AI VERDICT -->
+<div class="slide text-center" data-title="AI's Verdict">
+<h2>The AI's <span class="gradient-text">Final Verdict</span></h2>
+<div class="card-glow mt-1" style="max-width:72vw;text-align:left">
+<p style="font-size:clamp(0.85rem,1.3vw,1.3rem);line-height:1.7">
+<span class="text-purple">Thanksgiving United</span> is not a group chat. It's a <span class="text-gold">full-time job</span>.
+</p>
+<p class="mt-1" style="font-size:clamp(0.75rem,1.1vw,1.1rem);line-height:1.7">
+216,859 messages. 1,402,587 words. <span class="text-neon">594/day</span>. Five people carry 70% while seven exist as spectators.
+</p>
+<p class="mt-1" style="font-size:clamp(0.75rem,1.1vw,1.1rem);line-height:1.7">
+<span class="text-gold">Mirza</span> is the sun — everything revolves around him. <span class="text-neon">Aladin</span> is gravity — 9,541 reactions, 23s response, 121 revivals. <span class="text-orange">Džafer</span> is fire — 3,665 profanities, 484 repka mentions, the tennis correspondent. <span class="text-green">Ismir</span> is the library — essays nobody asked for but everyone reads. <span class="text-blue">Armin</span> is the audience — always reacting, never remembered.
+</p>
+<p class="mt-1" style="font-size:clamp(0.75rem,1.1vw,1.1rem);line-height:1.7">
+<span class="text-red">17,284</span> swear words. <span class="text-yellow">416</span> divine offenses. <span class="text-pink">12,502</span> photos. <span class="text-dim">160</span> deleted messages. <span class="text-red">25</span> people wanting to kill themselves. And through it all, <span class="text-gold">3 members never missed a single day</span>.
+</p>
+<p class="mt-1" style="font-size:clamp(0.85rem,1.3vw,1.3rem);font-weight:700">
+1.4 million words. More than the entire Harry Potter series. <span class="text-orange">Twice.</span>
+</p>
+<p class="mt-1" style="font-size:clamp(0.75rem,1.1vw,1.1rem);line-height:1.7">
+<span class="text-orange">Adnan</span> weaponizes diacritics while calling Pjanić a pička. <span class="text-pink">Senaid</span> shares 447 links nobody opens and gets left on read 18.9 times per 1,000 messages. <span class="text-dim">Amar</span> snipes from the back — 43 deleted messages, the evidence destroyed. <span class="text-orange">Tarik</span> is the Switzerland nobody dislikes and nobody remembers. <span class="text-neon">Edin</span> has the best vocabulary and uses it to insult Arsenal fans.
+</p>
+<p class="mt-1" style="font-size:clamp(0.75rem,1.1vw,1.1rem);line-height:1.7">
+<span class="text-green">10 clubs represented.</span> <span class="text-red">Armin gets roasted for Arsenal.</span> <span class="text-gold">Džafer is a country, not a person — 484 repka mentions.</span> <span class="text-blue">Ismir is both F1 paddock and football pitch.</span> And somewhere in the corner, <span class="text-pink">Josip's 49 messages</span> echo into the void.
+</p>
+</div>
+</div>
+
+<!-- S30: 2027 PREDICTIONS -->
+<div class="slide" data-title="2027 Predictions">
+<h2 class="text-center">2027 <span class="text-neon">Predictions</span></h2>
+<p class="subtitle text-center">Humorous AI predictions based on 2026 patterns</p>
+<div class="scroll-content" style="display:grid;grid-template-columns:1fr 1fr;gap:0.8vw">
+<div class="card"><h4 class="text-gold">Mirza</h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Will hit 40K msgs. Chelsea will disappoint him 50+ times. "Kurac" count passes 600. Still won't react to anyone.</p></div>
+<div class="card"><h4 class="text-neon">Aladin</h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Will break 10K reactions given. "Wallahi" crosses 200. God will file a restraining order. Suicide humor reaches 20.</p></div>
+<div class="card"><h4 class="text-orange">Džafer</h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Will reach 4K profanities. Another police encounter. Repka mentions hit 600 if BiH qualifies for anything. Djokovic commentary continues.</p></div>
+<div class="card"><h4 class="text-green">Ismir</h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Will write 300K words. "lmao" crosses 500. Monologues reach 20 msgs. F1 commentary intensifies.</p></div>
+<div class="card"><h4 class="text-blue">Armin</h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Will give 9K reactions, receive 2K. Arsenal will give him 50 more nervous breakdowns. "kareniqi" mentioned in January again.</p></div>
+<div class="card"><h4 class="text-red">Adnan</h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Profanity density rises to 20/1k words. "Jbt" becomes 50% of vocab. Will threaten suicide over at least 2 Barça defeats.</p></div>
+<div class="card"><h4 class="text-green">Senaid</h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Ignored rate reaches 20/1k. "Ozempik" appears 150+ times. His links cure insomnia. Still the backbone nobody acknowledges.</p></div>
+<div class="card"><h4 class="text-pink">Amar</h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Will delete 50+ msgs. "Nezz" answer to everything. Quality sniper continues. Barça copium supplier.</p></div>
+<div class="card"><h4 class="text-orange">Tarik</h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Will remain the most balanced member. "Msm" passes 150. The human screensaver remains operational. Secret NBA obsession grows.</p></div>
+<div class="card"><h4 class="text-neon">Edin</h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)">Vocab richness stays highest. Will peak in another random month. Bayern's quiet ambassador. Drops a banger and vanishes.</p></div>
+</div>
+<p class="text-dim text-center mt-1" style="font-size:clamp(0.5rem,0.75vw,0.7rem)">Humorous AI predictions. Not financial advice.</p>
+</div>
+
+<!-- S31: CLOSING -->
+<div class="slide text-center" data-title="Wrapped.">
+<h1 class="gradient-text" style="font-size:clamp(3rem,7vw,8rem)">WRAPPED.</h1>
+<p class="subtitle mt-1">Thanksgiving United · 2026</p>
+<div style="margin-top:2vh"><p class="big-stat text-purple">216,859</p><p class="text-dim">messages analyzed. No mercy shown.</p></div>
+<div class="mt-2" style="display:flex;gap:3vw;justify-content:center;flex-wrap:wrap">
+<div><span class="medium-stat text-gold">12</span><br><span class="text-dim">suspects</span></div>
+<div><span class="medium-stat text-neon">1.4M</span><br><span class="text-dim">words</span></div>
+<div><span class="medium-stat text-red">17,284</span><br><span class="text-dim">profanities</span></div>
+<div><span class="medium-stat text-yellow">416</span><br><span class="text-dim">divine offenses</span></div>
+<div><span class="medium-stat text-pink">25</span><br><span class="text-dim">suicide wishes</span></div>
+</div>
+<p class="text-dim mt-2">The group chat is the dataset. The members are the subjects. The AI was the investigator.</p>
+<div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(14vw,1fr));max-width:80vw">
+<div class="stat-card"><div class="stat-num text-green">3</div><div class="stat-label">365-Day Streaks</div></div>
+<div class="stat-card"><div class="stat-num text-blue">6,991</div><div class="stat-label">Sports Messages</div></div>
+<div class="stat-card"><div class="stat-num text-orange">36,555</div><div class="stat-label">Reactions Given</div></div>
+<div class="stat-card"><div class="stat-num text-purple">160</div><div class="stat-label">Deleted Messages</div></div>
+<div class="stat-card"><div class="stat-num text-neon">1,064</div><div class="stat-label">Mater References</div></div>
+<div class="stat-card"><div class="stat-num text-red">10,854</div><div class="stat-label">Jeb- Family</div></div>
+</div>
+<p class="text-purple mt-2" style="font-weight:700;font-size:clamp(1rem,1.8vw,1.8rem)">See you in 2027. Same chaos, new data.</p>
+<p class="text-dim mt-1" style="font-size:clamp(0.5rem,0.8vw,0.7rem)">Generated by AI · All 216,859 messages parsed · No feelings were considered</p>
+</div>
+
+</div>
+
+<script>
+(function() {
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const overview = document.getElementById('overview');
+  let current = 0, animating = false, overviewVisible = false;
+
+  function updateUI() {
+    counter.textContent = (current+1)+' / '+slides.length;
+    progress.style.width = ((current+1)/slides.length*100)+'%';
+    slides[current].querySelectorAll('.countup:not(.counted)').forEach(el => {
+      el.classList.add('counted'); animateCount(el);
+    });
+  }
+  function animateCount(el) {
+    const target = parseInt(el.dataset.target), start = performance.now();
+    function tick(now) {
+      const pct = Math.min((now-start)/1500, 1);
+      el.textContent = Math.round(target*(1-Math.pow(1-pct,3))).toLocaleString();
+      if (pct < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  function goTo(index, dir) {
+    if (animating || index === current || index < 0 || index >= slides.length) return;
+    animating = true;
+    const old = slides[current], next = slides[index];
+    if (!dir) dir = index > current ? 'right' : 'left';
+    old.classList.remove('active');
+    old.classList.add(dir==='right' ? 'exiting-left' : 'exiting-right');
+    next.classList.add(dir==='right' ? 'entering-right' : 'entering-left');
+    setTimeout(() => {
+      old.className = 'slide'; next.className = 'slide active';
+      current = index; updateUI(); animating = false;
+    }, 350);
+  }
+  function toggleOverview() {
+    overviewVisible = !overviewVisible;
+    if (overviewVisible) {
+      overview.innerHTML = '';
+      slides.forEach((s,i) => {
+        const t = document.createElement('div');
+        t.className = 'overview-thumb' + (i===current?' current':'');
+        t.textContent = s.dataset.title||'Slide '+(i+1);
+        t.onclick = () => { overviewVisible=false; overview.classList.remove('visible'); goTo(i); };
+        overview.appendChild(t);
+      });
+      overview.classList.add('visible');
+    } else overview.classList.remove('visible');
+  }
+  document.addEventListener('keydown', e => {
+    if (overviewVisible && e.key!=='Escape') return;
+    switch(e.key) {
+      case 'ArrowRight': case 'ArrowDown': case ' ': e.preventDefault(); goTo(current+1,'right'); break;
+      case 'ArrowLeft': case 'ArrowUp': e.preventDefault(); goTo(current-1,'left'); break;
+      case 'Home': e.preventDefault(); goTo(0); break;
+      case 'End': e.preventDefault(); goTo(slides.length-1); break;
+      case 'Escape': e.preventDefault(); toggleOverview(); break;
+    }
+  });
+  document.addEventListener('click', e => {
+    if (overviewVisible || e.target.closest('.scroll-content')) return;
+    const x = e.clientX/window.innerWidth;
+    if (x > 0.65) goTo(current+1,'right'); else if (x < 0.35) goTo(current-1,'left');
+  });
+  let tx = 0;
+  document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const d = tx - e.changedTouches[0].clientX;
+    if (Math.abs(d) > 50) { d > 0 ? goTo(current+1,'right') : goTo(current-1,'left'); }
+  });
+  slides[0].classList.add('active'); updateUI();
+})();
+</script>
+</body>
+</html>
