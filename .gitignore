@@ -9,6 +9,7 @@
 !*.html
 !*.css
 !*.js
+!*.py
 
 # Keep this file
 !.gitignore
