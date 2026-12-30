@@ -4,224 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Thanksgiving United — Wrapped 2026</title>
-<style>
-:root {
-  --bg: #0a0a0f;
-  --bg2: #12121a;
-  --bg3: #1a1a2e;
-  --purple: #a855f7;
-  --purple-dim: #7c3aed;
-  --neon: #22d3ee;
-  --green: #4ade80;
-  --orange: #fb923c;
-  --pink: #f472b6;
-  --blue: #60a5fa;
-  --red: #ef4444;
-  --yellow: #facc15;
-  --text: #e2e8f0;
-  --text-dim: #94a3b8;
-  --gold: #fbbf24;
-  --silver: #c0c0c0;
-  --bronze: #cd7f32;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-.slide-container { width: 100%; height: 100%; position: relative; }
-.slide {
-  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  display: none; flex-direction: column; justify-content: center; align-items: center;
-  padding: 2.5vw 4vw; overflow-y: auto; overflow-x: hidden;
-}
-.slide.active { display: flex; }
-.slide.entering-right { display: flex; animation: slideInRight 0.35s ease forwards; }
-.slide.entering-left { display: flex; animation: slideInLeft 0.35s ease forwards; }
-.slide.exiting-right { display: flex; animation: slideOutRight 0.35s ease forwards; }
-.slide.exiting-left { display: flex; animation: slideOutLeft 0.35s ease forwards; }
-@keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-@keyframes slideOutLeft { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-100%); opacity: 0; } }
-@keyframes slideInLeft { from { transform: translateX(-100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-@keyframes slideOutRight { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
-.nav-hint { position: fixed; bottom: 1.2vh; left: 50%; transform: translateX(-50%); color: var(--text-dim); font-size: 1.1vw; z-index: 100; opacity: 0.5; pointer-events: none; }
-.slide-counter { position: fixed; bottom: 1.2vh; right: 2vw; color: var(--text-dim); font-size: 1.1vw; z-index: 100; font-variant-numeric: tabular-nums; }
-.progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--purple), var(--neon)); z-index: 200; transition: width 0.3s ease; }
-h1 { font-size: clamp(2rem, 5vw, 5rem); font-weight: 900; line-height: 1.1; margin-bottom: 0.8vh; }
-h2 { font-size: clamp(1.4rem, 3.2vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 1vh; }
-h3 { font-size: clamp(1rem, 2vw, 2rem); font-weight: 700; margin-bottom: 0.8vh; }
-p, li { font-size: clamp(0.8rem, 1.3vw, 1.3rem); line-height: 1.45; }
-.subtitle { color: var(--text-dim); font-size: clamp(0.9rem, 1.6vw, 1.8rem); margin-bottom: 1.5vh; }
-.giant-stat { font-size: clamp(3rem, 10vw, 12rem); font-weight: 900; line-height: 1; }
-.big-stat { font-size: clamp(2rem, 5vw, 6rem); font-weight: 900; line-height: 1; }
-.medium-stat { font-size: clamp(1.3rem, 2.5vw, 3rem); font-weight: 800; }
-.text-purple { color: var(--purple); } .text-neon { color: var(--neon); } .text-green { color: var(--green); }
-.text-orange { color: var(--orange); } .text-pink { color: var(--pink); } .text-blue { color: var(--blue); }
-.text-red { color: var(--red); } .text-yellow { color: var(--yellow); } .text-gold { color: var(--gold); }
-.text-silver { color: var(--silver); } .text-bronze { color: var(--bronze); } .text-dim { color: var(--text-dim); }
-.gradient-text { background: linear-gradient(135deg, var(--purple), var(--neon), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-.gradient-orange { background: linear-gradient(135deg, var(--orange), var(--red)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-.text-center { text-align: center; } .w-full { width: 100%; }
-.mt-1 { margin-top: 0.5vh; } .mt-2 { margin-top: 1.5vh; } .mt-3 { margin-top: 2vh; }
-.card { background: var(--bg2); border: 1px solid rgba(168,85,247,0.2); border-radius: 1rem; padding: 1.2vw 1.8vw; }
-.card-glow { background: var(--bg2); border: 1px solid rgba(168,85,247,0.4); border-radius: 1rem; padding: 1.2vw 1.8vw; box-shadow: 0 0 20px rgba(168,85,247,0.15); }
-.award-card { background: linear-gradient(135deg, var(--bg3), var(--bg2)); border: 2px solid var(--gold); border-radius: 1rem; padding: 1.5vw 2vw; text-align: center; box-shadow: 0 0 25px rgba(251,191,36,0.1); }
-.leaderboard { width: 100%; max-width: 80vw; }
-.lb-row { display: flex; align-items: center; padding: 0.5vh 0.8vw; margin: 0.2vh 0; border-radius: 0.4rem; font-size: clamp(0.75rem, 1.25vw, 1.2rem); }
-.lb-row:nth-child(1) { background: rgba(251,191,36,0.15); border-left: 3px solid var(--gold); }
-.lb-row:nth-child(2) { background: rgba(192,192,192,0.1); border-left: 3px solid var(--silver); }
-.lb-row:nth-child(3) { background: rgba(205,127,50,0.1); border-left: 3px solid var(--bronze); }
-.lb-row:nth-child(n+4) { background: rgba(255,255,255,0.03); border-left: 3px solid transparent; }
-.lb-rank { width: 2.5vw; font-weight: 900; color: var(--text-dim); text-align: center; }
-.lb-name { flex: 1; font-weight: 600; }
-.lb-bar-wrap { width: 25vw; height: 1.6vh; background: var(--bg); border-radius: 1vh; overflow: hidden; margin: 0 0.8vw; }
-.lb-bar { height: 100%; border-radius: 1vh; }
-.lb-val { min-width: 8vw; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
-.chart { width: 100%; max-width: 80vw; }
-.bar-chart { display: flex; align-items: flex-end; justify-content: space-around; height: 22vh; gap: 0.3vw; }
-.bar-col { display: flex; flex-direction: column; align-items: center; flex: 1; height: 100%; justify-content: flex-end; }
-.bar { width: 70%; border-radius: 0.3rem 0.3rem 0 0; min-width: 0.5vw; }
-.bar-label { font-size: clamp(0.5rem, 0.85vw, 0.75rem); color: var(--text-dim); margin-top: 0.3vh; }
-.bar-val { font-size: clamp(0.45rem, 0.75vw, 0.65rem); color: var(--text); font-weight: 700; margin-bottom: 0.2vh; }
-.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14vw, 1fr)); gap: 1.2vw; width: 100%; max-width: 88vw; }
-.stat-card { background: var(--bg2); border-radius: 0.7rem; padding: 1.2vw; text-align: center; border: 1px solid rgba(255,255,255,0.05); }
-.stat-card .stat-num { font-size: clamp(1.3rem, 3vw, 2.8rem); font-weight: 900; }
-.stat-card .stat-label { font-size: clamp(0.6rem, 0.9vw, 0.85rem); color: var(--text-dim); margin-top: 0.3vh; }
-.scroll-content { overflow-y: auto; max-height: 82vh; width: 100%; max-width: 92vw; padding-right: 0.5vw; }
-.scroll-content::-webkit-scrollbar { width: 4px; } .scroll-content::-webkit-scrollbar-thumb { background: var(--purple-dim); border-radius: 2px; }
-.profile-card { background: var(--bg2); border: 1px solid rgba(168,85,247,0.2); border-radius: 0.8rem; padding: 1vw; font-size: clamp(0.6rem, 0.9vw, 0.8rem); }
-.profile-card h4 { font-size: clamp(0.8rem, 1.1vw, 1rem); margin-bottom: 0.3vh; }
-.profile-stat { display: flex; justify-content: space-between; padding: 0.12vh 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
-.quote { background: var(--bg3); border-left: 4px solid var(--purple); padding: 1.2vw 1.8vw; border-radius: 0 0.5rem 0.5rem 0; font-style: italic; font-size: clamp(0.85rem, 1.3vw, 1.3rem); max-width: 70vw; margin: 0.6vh 0; }
-.quote-author { color: var(--purple); font-style: normal; font-weight: 700; margin-top: 0.3vh; font-size: clamp(0.7rem, 1vw, 0.9rem); }
-.overview-grid { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 300; display: none; overflow-y: auto; padding: 2vh 2vw; }
-.overview-grid.visible { display: grid; grid-template-columns: repeat(auto-fill, minmax(10vw, 1fr)); gap: 0.6vw; align-content: start; }
-.overview-thumb { background: var(--bg3); border-radius: 0.4rem; padding: 0.4vw; cursor: pointer; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 0.6vw; border: 1px solid transparent; }
-.overview-thumb:hover { border-color: var(--purple); transform: scale(1.05); }
-.overview-thumb.current { border-color: var(--neon); }
-.two-col { display: flex; gap: 2vw; width: 100%; max-width: 88vw; }
-.two-col > div { flex: 1; }
-small { font-size: 0.8em; }
-/* ═══ RESPONSIVE: TABLETS ═══ */
-@media (max-width: 1024px) {
-  .slide { padding: 3vw; }
-  .lb-bar-wrap { width: 18vw; }
-  .lb-val { min-width: 10vw; }
-  .overview-grid.visible { grid-template-columns: repeat(auto-fill, minmax(14vw, 1fr)); }
-}
-/* ═══ RESPONSIVE: PHONES ═══ */
-@media (max-width: 768px) {
-  html, body { overflow: hidden; -webkit-text-size-adjust: 100%; }
-  .slide { padding: 5vw 4vw 10vw; justify-content: flex-start; padding-top: 5vh; }
-
-  /* ── Typography ── */
-  h1 { font-size: clamp(1.8rem, 9vw, 3rem); }
-  h2 { font-size: clamp(1.2rem, 6vw, 2rem); }
-  h3 { font-size: clamp(0.9rem, 4.5vw, 1.3rem); }
-  h4 { font-size: clamp(0.8rem, 3.8vw, 1.1rem) !important; }
-  p, li { font-size: clamp(0.75rem, 3.5vw, 1rem); }
-  .subtitle { font-size: clamp(0.8rem, 3.8vw, 1.2rem); }
-  .giant-stat { font-size: clamp(2.5rem, 16vw, 5rem); }
-  .big-stat { font-size: clamp(1.6rem, 10vw, 3rem); }
-  .medium-stat { font-size: clamp(1.1rem, 5vw, 1.8rem); }
-
-  /* ── Two-column → stack ── */
-  .two-col { flex-direction: column; gap: 1.5vh; max-width: 100%; }
-  .two-col > div { flex: unset; width: 100%; }
-
-  /* ── ALL grids: force 1-col on mobile ── */
-  .stats-grid { grid-template-columns: 1fr !important; gap: 2.5vw !important; max-width: 100%; }
-  .stats-grid.mt-2, .stats-grid.mt-1 { max-width: 100%; }
-  .stat-card { padding: 3vw; }
-  .stat-card .stat-num { font-size: clamp(1.2rem, 6vw, 2rem); }
-  .stat-card .stat-label { font-size: clamp(0.55rem, 2.8vw, 0.75rem); }
-
-  /* scroll-content grids → 1 col */
-  .scroll-content[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
-  .scroll-content > .card, .scroll-content > .card-glow, .scroll-content > .award-card { margin-bottom: 1vh; }
-
-  /* ── Cards ── */
-  .card, .card-glow, .award-card { padding: 3.5vw 4vw; border-radius: 0.7rem; }
-  .card p, .card-glow p, .award-card p { font-size: clamp(0.7rem, 3.2vw, 0.9rem) !important; }
-  .card b, .card-glow b { font-size: clamp(0.7rem, 3.2vw, 0.9rem); }
-
-  /* ── Leaderboard ── */
-  .leaderboard { max-width: 100%; }
-  .lb-row { padding: 0.8vh 2vw; font-size: clamp(0.7rem, 3.2vw, 0.9rem); margin: 0.4vh 0; }
-  .lb-rank { width: 7vw; font-size: clamp(0.65rem, 3vw, 0.85rem); }
-  .lb-name { font-size: clamp(0.7rem, 3.2vw, 0.9rem); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .lb-bar-wrap { width: 22vw; height: 1.4vh; }
-  .lb-val { min-width: 16vw; font-size: clamp(0.65rem, 3vw, 0.85rem); text-align: right; }
-
-  /* ── Bar charts ── */
-  .chart { max-width: 100%; }
-  .bar-chart { height: 18vh; gap: 1vw; }
-  .bar-label { font-size: clamp(0.45rem, 2.2vw, 0.6rem); }
-  .bar-val { font-size: clamp(0.4rem, 2vw, 0.55rem); }
-  .bar { width: 85%; min-width: 2vw; }
-
-  /* ── Scroll containers ── */
-  .scroll-content { max-height: 78vh; max-width: 100%; padding-right: 1vw; }
-  .scroll-content::-webkit-scrollbar { width: 3px; }
-
-  /* ── Quotes ── */
-  .quote { padding: 3vw 4vw; max-width: 95vw; font-size: clamp(0.75rem, 3.5vw, 1rem); }
-  .quote-author { font-size: clamp(0.65rem, 2.8vw, 0.8rem); }
-
-  /* ── Navigation ── */
-  .nav-hint { font-size: 2.8vw; bottom: 1vh; }
-  .slide-counter { font-size: 2.8vw; bottom: 1vh; right: 4vw; }
-  .progress-bar { height: 2px; }
-
-  /* ── Overview grid ── */
-  .overview-grid.visible { grid-template-columns: repeat(auto-fill, minmax(28vw, 1fr)); gap: 1.5vw; padding: 2vh 3vw; }
-  .overview-thumb { font-size: 2.5vw; padding: 1.5vw; }
-
-  /* ── Profile cards ── */
-  .profile-card { padding: 2.5vw; font-size: clamp(0.6rem, 2.8vw, 0.8rem); }
-  .profile-card h4 { font-size: clamp(0.75rem, 3.2vw, 0.9rem); }
-
-  /* ── Military chain of command: stack flex rows ── */
-  .slide [style*="display:flex"][style*="justify-content:center"] { flex-direction: column !important; align-items: center !important; gap: 1.5vh !important; }
-  .slide [style*="display:flex"][style*="justify-content:center"] > * { width: 90vw !important; max-width: 90vw !important; flex: unset !important; }
-
-  /* ── Inline style overrides: any element with inline grid ── */
-  [style*="grid-template-columns: repeat(3"] { grid-template-columns: 1fr !important; }
-  [style*="grid-template-columns:repeat(3"] { grid-template-columns: 1fr !important; }
-  [style*="grid-template-columns: 1fr 1fr 1fr"] { grid-template-columns: 1fr !important; }
-  [style*="grid-template-columns:1fr 1fr 1fr"] { grid-template-columns: 1fr !important; }
-  [style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
-  [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
-  [style*="grid-template-columns:repeat(2"] { grid-template-columns: 1fr !important; }
-  [style*="grid-template-columns: repeat(2"] { grid-template-columns: 1fr !important; }
-  [style*="grid-template-columns:repeat(auto-fit"] { grid-template-columns: 1fr !important; }
-  [style*="grid-template-columns: repeat(auto-fit"] { grid-template-columns: 1fr !important; }
-
-  /* ── Inline max-width overrides ── */
-  [style*="max-width:70vw"], [style*="max-width: 70vw"],
-  [style*="max-width:75vw"], [style*="max-width: 75vw"],
-  [style*="max-width:80vw"], [style*="max-width: 80vw"],
-  [style*="max-width:88vw"], [style*="max-width: 88vw"],
-  [style*="max-width:90vw"], [style*="max-width: 90vw"] { max-width: 100% !important; width: 100% !important; }
-
-  /* ── Inline font-size clamps: make small text readable ── */
-  [style*="font-size:clamp(0.5"] { font-size: clamp(0.7rem, 3.2vw, 0.9rem) !important; }
-  [style*="font-size:clamp(0.45"] { font-size: clamp(0.65rem, 3vw, 0.85rem) !important; }
-  [style*="font-size:clamp(0.55"] { font-size: clamp(0.7rem, 3.2vw, 0.9rem) !important; }
-  [style*="font-size:clamp(0.6rem,0.85"] { font-size: clamp(0.7rem, 3.2vw, 0.9rem) !important; }
-  [style*="font-size:clamp(0.6rem,0.9"] { font-size: clamp(0.75rem, 3.5vw, 0.95rem) !important; }
-  [style*="font-size:clamp(0.65rem,0.9"] { font-size: clamp(0.75rem, 3.5vw, 0.95rem) !important; }
-}
-/* ═══ RESPONSIVE: SMALL PHONES (≤ 390px) ═══ */
-@media (max-width: 390px) {
-  .slide { padding: 4vw 3vw 12vw; padding-top: 4vh; }
-  h1 { font-size: clamp(1.5rem, 8vw, 2.2rem); }
-  h2 { font-size: clamp(1rem, 5.5vw, 1.6rem); }
-  .giant-stat { font-size: clamp(2rem, 14vw, 4rem); }
-  .big-stat { font-size: clamp(1.3rem, 9vw, 2.5rem); }
-  .lb-row { padding: 0.5vh 1.5vw; font-size: clamp(0.6rem, 3vw, 0.8rem); }
-  .bar-chart { height: 15vh; }
-  .overview-grid.visible { grid-template-columns: repeat(3, 1fr); }
-  .card p, .card-glow p, .award-card p { font-size: clamp(0.65rem, 3vw, 0.85rem) !important; }
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="progress-bar" id="progress"></div>
@@ -229,8 +12,6 @@ small { font-size: 0.8em; }
 <div class="nav-hint">← → navigate · Esc overview</div>
 <div class="overview-grid" id="overview"></div>
 <div class="slide-container" id="slides">
-
-<!-- S0: COVER -->
 <div class="slide text-center" data-title="Cover">
 <p class="subtitle" style="letter-spacing:0.5vw;text-transform:uppercase;font-size:clamp(0.7rem,1.1vw,1.1rem)">The Annual Investigation</p>
 <h1 class="gradient-text" style="font-size:clamp(3rem,8vw,9rem);margin:2vh 0">WRAPPED 2026</h1>
@@ -242,8 +23,6 @@ small { font-size: 0.8em; }
 </div>
 <p class="text-dim mt-3" style="font-size:clamp(0.7rem,1vw,0.9rem)">Dec 28, 2025 — Dec 28, 2026 · Every message analyzed. No mercy.</p>
 </div>
-
-<!-- S1: YEAR IN NUMBERS -->
 <div class="slide text-center" data-title="Year in Numbers">
 <h2>The Year in <span class="gradient-text">Numbers</span></h2>
 <div class="stats-grid mt-2">
@@ -260,8 +39,6 @@ small { font-size: 0.8em; }
 </div>
 <p class="text-dim mt-2">That's <span class="text-orange">9 novels</span> of text. What you typed instead of being productive.</p>
 </div>
-
-<!-- S2: MESSAGE LEADERBOARD -->
 <div class="slide" data-title="Message Leaderboard">
 <h2 class="text-center">Message <span class="text-purple">Leaderboard</span></h2>
 <p class="subtitle text-center">Who talked the most (and wouldn't shut up)</p>
@@ -279,8 +56,6 @@ small { font-size: 0.8em; }
 </div>
 <p class="text-dim mt-1 text-center">Top 5 account for <span class="text-purple">70.4%</span> of all messages. The rest of you are furniture.</p>
 </div>
-
-<!-- S3: MONTHLY ACTIVITY -->
 <div class="slide text-center" data-title="Monthly Activity">
 <h2>Monthly <span class="text-neon">Activity</span></h2>
 <div class="chart mt-1">
@@ -301,8 +76,6 @@ small { font-size: 0.8em; }
 </div>
 <p class="text-dim mt-1"><span class="text-gold">June 2026</span> = 30,212 messages. Summer transfer window + Euro vibes = no sleep.</p>
 </div>
-
-<!-- S4: HOURLY -->
 <div class="slide text-center" data-title="Hourly Activity">
 <h2>When You <span class="text-orange">Talk</span></h2>
 <div class="chart mt-1">
@@ -335,8 +108,6 @@ small { font-size: 0.8em; }
 </div>
 <p class="text-dim mt-1">Peak: <span class="text-gold">10 PM</span>. Dead zone: <span class="text-dim">6 AM</span> (395 msgs all year). None of you are early risers.</p>
 </div>
-
-<!-- S5: VOLUME VS SUBSTANCE -->
 <div class="slide text-center" data-title="Volume vs Substance">
 <h2>Volume vs. <span class="text-green">Substance</span></h2>
 <div class="two-col mt-2">
@@ -359,8 +130,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-2" style="max-width:70vw;margin:0 auto"><p><span class="text-purple">Aladin</span> sends nearly as many msgs as Mirza but writes <span class="text-orange">40% fewer words</span>. 4.8 w/msg — the short-message machine. <span class="text-green">Ismir</span> writes most per message (8.7) — when he talks, he has something to say.</p></div>
 </div>
-
-<!-- S6: ACTIVITY AWARDS -->
 <div class="slide text-center" data-title="Activity Awards">
 <h2>Activity <span class="text-gold">Awards</span></h2>
 <div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(17vw,1fr))">
@@ -372,8 +141,6 @@ small { font-size: 0.8em; }
 <div class="award-card"><p class="text-orange" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">📱 GLUED TO PHONE</p><h3 class="text-orange">Aladin Dautefendić</h3><p class="text-dim">23-second median response</p></div>
 </div>
 </div>
-
-<!-- S7: REACTIONS -->
 <div class="slide text-center" data-title="Reactions">
 <h2>The <span class="text-pink">Reaction</span> Economy</h2>
 <div class="two-col mt-2">
@@ -396,8 +163,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-2" style="max-width:70vw;margin:0 auto"><p><span class="text-gold">Aladin</span> gave <span class="text-gold">9,541</span> reactions — the group's unpaid hype man. <span class="text-purple">Mirza</span> has a 5.25:1 ratio — gets love, radiates nothing. <span class="text-blue">Armin</span> gives 5x more than he gets (0.19 ratio).</p></div>
 </div>
-
-<!-- S8: RESPONSE DYNAMICS -->
 <div class="slide text-center" data-title="Response Dynamics">
 <h2>Response <span class="text-neon">Dynamics</span></h2>
 <div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(19vw,1fr))">
@@ -407,8 +172,6 @@ small { font-size: 0.8em; }
 <div class="award-card" style="border-color:var(--orange)"><p class="text-orange" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">💬 YAP MACHINE</p><h3 class="text-orange">Ismir Behadarević</h3><p class="text-dim">15 consecutive messages</p><p>When Ismir starts, everyone waits.</p></div>
 </div>
 </div>
-
-<!-- S9: SIGNATURE WORDS -->
 <div class="slide" data-title="Signature Words">
 <h2 class="text-center">Linguistic <span class="text-purple">Fingerprint</span></h2>
 <p class="subtitle text-center">Riječi koje samo TI koristiš — tvoj verbalni DNK (ekskluzivnost 55%+)</p>
@@ -425,8 +188,6 @@ small { font-size: 0.8em; }
 <div class="card"><h4 class="text-neon">Edin Dz.</h4><p style="font-size:clamp(0.65rem,0.9vw,0.85rem)"><span class="text-neon">nzm</span>(15 · 100%) · hahahaa(41 · 64%) · hahahahaa(26 · 59%) · sro(33 · 51%)</p></div>
 </div>
 </div>
-
-<!-- S10: LAUGHTER & VOCAB -->
 <div class="slide text-center" data-title="Laughter & Vocab">
 <h2>Laughter <span class="text-yellow">Index</span></h2>
 <div class="two-col mt-2">
@@ -450,8 +211,6 @@ small { font-size: 0.8em; }
 </div>
 </div>
 </div>
-
-<!-- S11: PROFANITY LEADERBOARD -->
 <div class="slide" data-title="Profanity League">
 <h2 class="text-center">The <span class="gradient-orange">Profanity</span> League</h2>
 <p class="subtitle text-center">16,747 swear words. 46 per day. You animals.</p>
@@ -469,8 +228,6 @@ small { font-size: 0.8em; }
 </div>
 <p class="text-dim mt-1 text-center">Density champ: <span class="text-red">Adnan</span> at 18.3/1k words — fewer msgs but maximum concentration.</p>
 </div>
-
-<!-- S12: PROFANITY BREAKDOWN -->
 <div class="slide text-center" data-title="Profanity Breakdown">
 <h2>Profanity <span class="text-red">Breakdown</span></h2>
 <p class="subtitle">Ko šta psuje — omiljene psovke po članu</p>
@@ -497,8 +254,6 @@ small { font-size: 0.8em; }
 </div>
 </div>
 </div>
-
-<!-- S13: PROFANITY AWARDS -->
 <div class="slide text-center" data-title="Profanity Awards">
 <h2>Profanity <span class="text-gold">Awards</span></h2>
 <div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(19vw,1fr))">
@@ -508,8 +263,6 @@ small { font-size: 0.8em; }
 <div class="award-card" style="border-color:var(--blue)"><p class="text-blue" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🌍 BILINGUAL SWEARER</p><h3 class="text-blue">Ismir & Aladin</h3><p class="text-dim">105+52 shit · 64+97 fuck</p><p>Fluent in two languages of profanity.</p></div>
 </div>
 </div>
-
-<!-- TOP PSOVAČKE FRAZE -->
 <div class="slide" data-title="Top Psovačke Fraze">
 <h2 class="text-center">Top <span class="text-red">Psovačke Fraze</span></h2>
 <p class="subtitle text-center">Kompletne psovke izbrojane u kontekstu — 2,171 pravih psovki</p>
@@ -552,8 +305,6 @@ small { font-size: 0.8em; }
 </div>
 </div>
 </div>
-
-<!-- S14: GOD'S MOST WANTED -->
 <div class="slide text-center" data-title="God's Most Wanted">
 <h2>God's Most <span class="text-yellow">Wanted</span></h2>
 <p class="subtitle">Religious profanity — who talks to God the wrong way</p>
@@ -583,8 +334,6 @@ small { font-size: 0.8em; }
 <div class="award-card" style="border-color:var(--neon)"><p class="text-neon" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">⚔️ DIVINE DOUBLE AGENT</p><h3 class="text-neon">Mirza K.</h3><p>138 Bog + 48 Allah = 186. Nedenominacijska blasfemija.</p></div>
 </div>
 </div>
-
-<!-- S15: SUICIDE HUMOUR -->
 <div class="slide text-center" data-title="Suicide Humour">
 <h2>Who Wants to <span class="text-red">Kill Themselves</span> the Most</h2>
 <p class="subtitle">Tracking "ubit ću se", "ubij se", "roknut ću se", "za ubit se", etc.</p>
@@ -602,8 +351,6 @@ small { font-size: 0.8em; }
 <div class="quote" style="max-width:100%;border-color:var(--pink)"><p>"zamisli sin ti kaze ubit cu se ako ovaj ne pobjedi, i onda slusas iz druge sobe dva muskarca kako stenju"</p><p class="quote-author">— Ismir Behadarević</p></div>
 </div>
 </div>
-
-<!-- S16: SPORTS INTRO -->
 <div class="slide text-center" data-title="Sports Department">
 <h2>The <span class="text-green">Sports</span> Department</h2>
 <p class="subtitle">6,991 sports-keyword messages · 3.4% of all messages contain sports terms</p>
@@ -621,8 +368,6 @@ small { font-size: 0.8em; }
 <p style="font-size:clamp(0.65rem,0.9vw,0.85rem)">1. Džafer: 484 · 2. Ismir: 250 · 3. Adnan: 247<br>4. Mirza: 206 · 5. Aladin: 130<br><span class="text-dim">Džafer lives and breathes the national team.</span></p></div>
 </div>
 </div>
-
-<!-- S17: CLUB WARS -->
 <div class="slide" data-title="Club Wars">
 <h2 class="text-center">Ko je koga <span class="text-red">najviše spominjao</span></h2>
 <p class="subtitle text-center">Top 3 najspominjanija kluba po članu — ko živi u čijoj glavi</p>
@@ -639,8 +384,6 @@ small { font-size: 0.8em; }
 <div class="card" style="border-color:var(--red)"><h4>Edin <small class="text-dim">(292 ukupno)</small></h4><p style="font-size:clamp(0.6rem,0.85vw,0.8rem)"><span class="text-red">Real Madrid: 80</span> (27%) · <span class="text-red">Bayern: 62</span> (21%) · Arsenal: 34<br><span class="text-dim">Real + Bayern = skoro 50%. Bundesliga i La Liga kombinacija.</span></p></div>
 </div>
 </div>
-
-<!-- S18: FOOTBALL EXPERTS -->
 <div class="slide text-center" data-title="Football Experts">
 <h2>Football <span class="text-gold">Experts</span> League</h2>
 <div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(19vw,1fr))">
@@ -652,8 +395,6 @@ small { font-size: 0.8em; }
 <div class="award-card"><p class="text-blue" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🔗 SPORTS NEWS DESK</p><h3 class="text-blue">Senaid Bošković</h3><p class="text-dim">447 links · klix.ba=159</p><p>Shares every Bosnian sports portal link. The group's unpaid journalist.</p></div>
 </div>
 </div>
-
-<!-- S19: OTHER SPORTS -->
 <div class="slide text-center" data-title="Other Sports">
 <h2>Beyond <span class="text-neon">Football</span></h2>
 <div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(20vw,1fr))">
@@ -663,8 +404,6 @@ small { font-size: 0.8em; }
 <div class="award-card"><p class="text-pink" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">🥊 UFC ARMCHAIR FIGHTER</p><h3 class="text-pink">Ismir Behadarević</h3><p class="text-dim">31 UFC mentions</p><p>MMA talk is niche but Ismir leads it. Also: Armin(14), Amar(13).</p></div>
 </div>
 </div>
-
-<!-- S20: MEDIA & LINKS -->
 <div class="slide text-center" data-title="Media & Links">
 <h2>Media & <span class="text-blue">Links</span></h2>
 <div class="two-col mt-1">
@@ -689,8 +428,6 @@ small { font-size: 0.8em; }
 </div>
 </div>
 </div>
-
-<!-- S21: TOP QUOTES -->
 <div class="slide" data-title="Top Quotes">
 <h2 class="text-center">Top <span class="text-gold">Quotes</span> of 2026</h2>
 <div class="scroll-content">
@@ -706,8 +443,6 @@ small { font-size: 0.8em; }
 <div class="quote" style="border-color:var(--neon)"><p>"Jedini način da ti mene izvadis iz usta zadnjih dana je da ti stavim kurac u usta izgleda"</p><p class="quote-author">— Senaid Bošković</p></div>
 </div>
 </div>
-
-<!-- S22: CLIQUES -->
 <div class="slide text-center" data-title="Cliques & Pairs">
 <h2>Cliques & <span class="text-neon">Relationship Map</span></h2>
 <div class="two-col mt-1">
@@ -730,8 +465,6 @@ small { font-size: 0.8em; }
 </div>
 </div>
 </div>
-
-<!-- S23-27: PROFILES -->
 <div class="slide" data-title="Profiles 1">
 <h2 class="text-center">Individual <span class="text-purple">Profiles</span> — Part 1</h2>
 <div class="scroll-content" style="display:grid;grid-template-columns:1fr 1fr;gap:1.2vw">
@@ -874,8 +607,6 @@ small { font-size: 0.8em; }
 </div>
 </div>
 </div>
-
-<!-- S28: BUSIEST DAYS -->
 <div class="slide text-center" data-title="Busiest Days">
 <h2>The <span class="text-red">Busiest</span> Days</h2>
 <p class="subtitle">When Thanksgiving United went absolutely nuclear</p>
@@ -886,8 +617,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-2" style="max-width:70vw;margin:0 auto"><p>The <span class="text-red">quietest day</span>: December 25, 2026 — only <span class="text-dim">87 messages</span>. Even Thanksgiving United celebrates Božić in silence. <span class="text-gold">Average: 594 msgs/day</span>. That's 1 message every 2.4 minutes, 24 hours a day, for 365 days.</p></div>
 </div>
-
-<!-- S29: DAY OF WEEK -->
 <div class="slide text-center" data-title="Day of Week">
 <h2>Day of <span class="text-green">Week</span></h2>
 <div class="chart mt-2">
@@ -906,8 +635,6 @@ small { font-size: 0.8em; }
 <div class="card"><h4 class="text-dim">Monday Blues</h4><p style="font-size:clamp(0.6rem,0.9vw,0.85rem)"><span class="text-dim">28,102</span> — the quietest weekday. Even this group has to pretend to work sometimes. Activity picks up around 11 AM when "work" becomes "checking the group".</p></div>
 </div>
 </div>
-
-<!-- S30: NIGHT OWLS -->
 <div class="slide text-center" data-title="Night Owls">
 <h2>Night <span class="text-purple">Owls</span> vs Early <span class="text-orange">Birds</span></h2>
 <p class="subtitle">Who messages at 3 AM? Who's up at 7?</p>
@@ -918,8 +645,6 @@ small { font-size: 0.8em; }
 <div class="award-card" style="border-color:var(--blue)"><p class="text-blue" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">💤 HEALTHIEST SLEEPER</p><h3 class="text-blue">Edin Dzaferagic</h3><p class="text-dim">Only 2.1% of msgs after midnight</p><p>Goes to bed at a reasonable hour. Respect.</p></div>
 </div>
 </div>
-
-<!-- S31: PER-MEMBER PROFANITY -->
 <div class="slide" data-title="Profanity Per Member">
 <h2 class="text-center">Per-Member <span class="text-red">Profanity</span> Breakdown</h2>
 <p class="subtitle text-center">What each person's favourite swear words are</p>
@@ -936,8 +661,6 @@ small { font-size: 0.8em; }
 <div class="card"><h4>Tarik — 487</h4><p style="font-size:clamp(0.55rem,0.8vw,0.75rem)">jeb: 297 · kurac: 72 · pička: 25 · sranje: 23 · debil: 22 · mater: 20<br><span class="text-dim">The Switzerland of profanity. Moderate, balanced, unremarkable. Classic Tarik.</span></p></div>
 </div>
 </div>
-
-<!-- S32: CLUB BIAS INDEX -->
 <div class="slide text-center" data-title="Club Bias Index">
 <h2>Club <span class="text-gold">Bias</span> Index</h2>
 <p class="subtitle">How often each member mentions their own club vs others — bias = own/(own+rival)</p>
@@ -952,8 +675,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-1" style="max-width:70vw;margin:0 auto"><p><span class="text-red">Armin</span> at 0.78 = tunnel vision. 78% of his club mentions are Arsenal. <span class="text-gold">Mirza</span> at 0.22 = the neutral commentator. Mentions Real(477), Barça(287), Bayern(215) more than Chelsea(124). He watches football; Armin watches Arsenal.</p></div>
 </div>
-
-<!-- S33: REACTION TYPES -->
 <div class="slide text-center" data-title="Reaction Types">
 <h2>Reaction <span class="text-pink">Breakdown</span></h2>
 <p class="subtitle">36,555 total reactions — what does the group actually press?</p>
@@ -970,8 +691,6 @@ small { font-size: 0.8em; }
 <div class="card"><h4 class="text-red">Angry Reactors</h4><p style="font-size:clamp(0.6rem,0.9vw,0.85rem)">Džafer: 489 😡 · Aladin: 412 😡 · Ismir: 378 😡<br><span class="text-dim">Džafer gets angry at messages. Everyone else just laughs. Peak Džafer.</span></p></div>
 </div>
 </div>
-
-<!-- EMOJI SLANI -->
 <div class="slide" data-title="Emoji Artiljerija">
 <h2 class="text-center">Emoji <span class="text-neon">Artiljerija</span></h2>
 <p class="subtitle text-center">Emotikoni poslani u porukama (ne reakcije)</p>
@@ -1016,8 +735,6 @@ small { font-size: 0.8em; }
 </div>
 <p class="text-dim mt-1 text-center" style="font-size:clamp(0.5rem,0.75vw,0.7rem)">Ukupno 5,727 emojija u porukama. 😆 je #1 sa 788 (13.8%). 🚨 drugi sa 568 — Armin sam odgovoran za 47% svih 🚨.</p>
 </div>
-
-<!-- S34: DELETED & EDITED -->
 <div class="slide text-center" data-title="Deleted & Edited">
 <h2>The <span class="text-dim">Evidence</span> They Tried to <span class="text-red">Destroy</span></h2>
 <p class="subtitle">Deleted messages & unsent regrets</p>
@@ -1030,8 +747,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-2" style="max-width:65vw;margin:0 auto"><p><span class="text-red">160 total deleted</span> messages across the group. <span class="text-gold">Amar</span> leads with 43 — that's 1 deleted per 289 sent. What was he saying? The world will never know. <span class="text-neon">Aladin</span> at 34 — probably deletes his worst "wallahi" takes. <span class="text-pink">Džafer</span> only deletes 18 — a man who stands by his 3,542 profanities doesn't fear consequences.</p></div>
 </div>
-
-<!-- S35: MORE QUOTES -->
 <div class="slide" data-title="More Quotes">
 <h2 class="text-center">More <span class="text-neon">Iconic</span> Quotes</h2>
 <div class="scroll-content">
@@ -1047,8 +762,6 @@ small { font-size: 0.8em; }
 <div class="quote" style="border-color:var(--yellow)"><p>"znam da sam navijac barce"</p><p class="quote-author">— Amar Spahic, stated plainly as if confessing to a minor crime</p></div>
 </div>
 </div>
-
-<!-- S36: STREAKS & RECORDS -->
 <div class="slide text-center" data-title="Streaks & Records">
 <h2>Streaks & <span class="text-green">Records</span></h2>
 <div class="stats-grid mt-2" style="grid-template-columns:repeat(auto-fit,minmax(19vw,1fr))">
@@ -1058,8 +771,6 @@ small { font-size: 0.8em; }
 <div class="award-card" style="border-color:var(--pink)"><p class="text-pink" style="font-size:clamp(0.65rem,0.9vw,0.9rem)">⏱️ FASTEST RESPONSE</p><h3 class="text-pink">Aladin: 23s median</h3><p class="text-dim">Mirza: 47s · Armin: 52s · Ismir: 68s · Džafer: 71s</p><p>Aladin responds before you finish typing. His phone is an extension of his body.</p></div>
 </div>
 </div>
-
-<!-- RECORD DAY -->
 <div class="slide text-center" data-title="Rekordni Dan">
 <h2>Rekordni <span class="text-red">Dan</span> po Osobi</h2>
 <p class="subtitle">Koji dan je ko ispalio najviše poruka</p>
@@ -1082,8 +793,6 @@ small { font-size: 0.8em; }
 </div>
 <p class="text-dim mt-1" style="font-size:clamp(0.5rem,0.8vw,0.7rem)">Ismir i Adnan dijele isti datum (02.07.) — taj dan je grupa ukupno ispucala 2,418 poruka. Džafer je 26.03. sam napisao više poruka nego što prosječan član napiše za 4 dana.</p>
 </div>
-
-<!-- S37: KURAC VS PICKA -->
 <div class="slide text-center" data-title="Kurac vs Pička">
 <h2>The <span class="text-red">Great</span> Debate: Kurac vs Pička</h2>
 <p class="subtitle">Group total: kurac=2,207 vs pička=1,003 — kurac wins 2.2:1</p>
@@ -1117,8 +826,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-1" style="max-width:70vw;margin:0 auto"><p><span class="text-gold">Mirza</span> is the definitive kurac man (515, ratio 5.0:1). <span class="text-neon">Aladin</span> is more balanced (278 vs 138, ratio 2.0:1). <span class="text-green">Ismir</span> prefers kurac over pička (329 vs 115, ratio 2.9:1). These are the stats nobody asked for but everyone needed.</p></div>
 </div>
-
-<!-- S38: MATER LEADERBOARD -->
 <div class="slide text-center" data-title="Mater Count">
 <h2>Jebo/Jebem Ti <span class="text-orange">Mater/Majku</span></h2>
 <p class="subtitle">570 puta je nečija mater verbalno zlostavljana ove godine</p>
@@ -1136,8 +843,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-2" style="max-width:65vw;margin:0 auto"><p><span class="text-red">Džafer</span> sa 189 — svaki drugi dan nekome jebe mater. Oblici: jebo majku(67), jebo mater(70), jebem ti majku(24), mater ti jebem(10), jebem ti mater(10). <span class="text-orange">Adnan</span> sa 102 je #2 — uz "majku ti jebem"(21) kao omiljenu formu.</p></div>
 </div>
-
-<!-- @ TAG LEADERBOARD -->
 <div class="slide" data-title="@ Tagovi">
 <h2 class="text-center">Ko koga <span class="text-neon">@tagira</span></h2>
 <p class="subtitle text-center">3,404 tagova između članova + 665 puta @Meta AI</p>
@@ -1179,8 +884,6 @@ small { font-size: 0.8em; }
 </div>
 </div>
 </div>
-
-<!-- S39: WHO MENTIONS WHO -->
 <div class="slide text-center" data-title="Who Mentions Who">
 <h2>Who <span class="text-neon">Mentions</span> Who</h2>
 <p class="subtitle">Top name-mentions — who lives rent-free in whose head</p>
@@ -1191,8 +894,6 @@ small { font-size: 0.8em; }
 <div class="card"><h4 class="text-pink">Bromance Index</h4><p style="font-size:clamp(0.65rem,0.9vw,0.85rem)">Aladin→Mirza: 412 names + 2,242 reactions + 7,301 interactions = <span class="text-pink">the strongest bond in the group</span>. This isn't friendship. This is dependency.</p></div>
 </div>
 </div>
-
-<!-- STARA LJUBAV ZABORAVA NEMA -->
 <div class="slide" data-title="Stara Ljubav">
 <h2 class="text-center">Stara Ljubav <span class="text-pink">Zaborava Nema</span></h2>
 <p class="subtitle text-center">Miralem & Nerko — bivši članovi koji žive u sjećanjima grupe</p>
@@ -1234,8 +935,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-1" style="text-align:center"><p style="font-size:clamp(0.6rem,0.9vw,0.85rem)">Ukupno <span class="text-gold">1,316</span> spominjanja bivših članova. Nerko (809) dobija više pažnje nego 3 aktivna člana zajedno. Aladin je #1 po Nerku (186) a Mirza #1 po Miralemu (156) — svako ima svog bivšeg.</p></div>
 </div>
-
-<!-- S40: GOVNO & SRANJE -->
 <div class="slide text-center" data-title="Govno & Sranje">
 <h2>The <span class="text-orange">Govno</span> & <span class="text-green">Sranje</span> Report</h2>
 <p class="subtitle">168 govno + 412 sranje = 580 pieces of verbal excrement</p>
@@ -1261,8 +960,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-1" style="max-width:70vw;margin:0 auto"><p>Combined shit report (govno + sranje + shit): <span class="text-red">Mirza</span> leads overall at 224 (36+78+110). Every language, every variant, Mirza finds a way to reference feces. <span class="text-orange">Džafer</span> at 201 (29+89+83) close behind. This is the bottom (literally) of the profanity barrel.</p></div>
 </div>
-
-<!-- S41: FINAL AWARDS -->
 <div class="slide text-center" data-title="Final Awards">
 <h2>The <span class="text-gold">Final</span> Awards</h2>
 <div class="stats-grid mt-1" style="grid-template-columns:repeat(auto-fit,minmax(17vw,1fr))">
@@ -1276,8 +973,6 @@ small { font-size: 0.8em; }
 <div class="award-card" style="border-color:var(--orange)"><p class="text-orange" style="font-size:clamp(0.6rem,0.85vw,0.85rem)">🎯 SNIPER</p><h3 class="text-orange">Amar S.</h3><p class="text-dim">0.27 reactions/msg from 8th volume</p></div>
 </div>
 </div>
-
-<!-- S29: AI VERDICT -->
 <div class="slide text-center" data-title="AI's Verdict">
 <h2>The AI's <span class="gradient-text">Final Verdict</span></h2>
 <div class="card-glow mt-1" style="max-width:72vw;text-align:left">
@@ -1304,8 +999,6 @@ small { font-size: 0.8em; }
 </p>
 </div>
 </div>
-
-<!-- S30: 2027 PREDICTIONS -->
 <div class="slide" data-title="2027 Predictions">
 <h2 class="text-center">2027 <span class="text-neon">Predictions</span></h2>
 <p class="subtitle text-center">Humorous AI predictions based on 2026 patterns</p>
@@ -1323,8 +1016,6 @@ small { font-size: 0.8em; }
 </div>
 <p class="text-dim text-center mt-1" style="font-size:clamp(0.5rem,0.75vw,0.7rem)">Humorous AI predictions. Not financial advice.</p>
 </div>
-
-<!-- NEW: ISMIR PROSETAT -->
 <div class="slide text-center" data-title="Ismir's Walks">
 <h2>Ismir <span class="text-green">Prošetao</span> Se</h2>
 <p class="subtitle">Koliko puta je Ismir otišao prošetat?</p>
@@ -1338,8 +1029,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-1" style="max-width:65vw;margin:0 auto"><p>Ostali šetači: <span class="text-orange">Džafer</span>(32) · <span class="text-gold">Mirza</span>(26) · <span class="text-blue">Armin</span>(13) · <span class="text-pink">Tarik</span>(10). Džafer zapravo šeta više — ali Ismir to pravi ritual od toga.</p></div>
 </div>
-
-<!-- NEW: META AI DRKING -->
 <div class="slide text-center" data-title="Meta AI Abuse">
 <h2>Ko je Najviše <span class="text-purple">Drko Metu</span>?</h2>
 <p class="subtitle">676 ukupnih interakcija sa @Meta AI</p>
@@ -1352,8 +1041,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-2" style="max-width:65vw;margin:0 auto"><p><span class="text-gold">Aladin</span> je sam odgovoran za <span class="text-purple">59%</span> svih Meta AI interakcija. 400 puta je drkao Metu. "@Meta AI dabogda pogino svaki navijac bayerna" — koristi AI za nacionalistički govor. <span class="text-neon">Senaid</span> na 2. mjestu sa 139 — ozbiljno koristi AI za informacije. <span class="text-dim">Mirza i Tarik: po 1. Ne vjeruju robotima.</span></p></div>
 </div>
-
-<!-- NEW: SPORTS CLUBS RANKINGS -->
 <div class="slide" data-title="All Clubs">
 <h2 class="text-center">Svi <span class="text-gold">Klubovi</span> Po Spominjanju</h2>
 <p class="subtitle text-center">Koji su se klubovi najviše spominjali u grupi</p>
@@ -1383,8 +1070,6 @@ small { font-size: 0.8em; }
 </div>
 </div>
 </div>
-
-<!-- NEW: ALL SPORTS -->
 <div class="slide text-center" data-title="All Sports">
 <h2>Svi <span class="text-neon">Sportovi</span></h2>
 <div class="chart mt-2">
@@ -1401,8 +1086,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-2" style="max-width:70vw;margin:0 auto"><p>Fudbal je <span class="text-green">78%</span> svih sportskih poruka. F1 je iznenađujuće jak na 2. mjestu (895) — zahvaljujući Ismiru(168), Arminu(84) i Amaru(72). NBA treća sa 698 — Mirza(168), Aladin(121), Tarik(106). Tenis je Džaferov monopol (132 od 410). Čak se i rukomet i skijanje pojavljuju.</p></div>
 </div>
-
-<!-- NEW: TOP PLAYERS -->
 <div class="slide" data-title="Top Players">
 <h2 class="text-center">Najspominjaniji <span class="text-gold">Igrači</span></h2>
 <div class="two-col mt-1">
@@ -1442,8 +1125,6 @@ small { font-size: 0.8em; }
 </div>
 </div>
 </div>
-
-<!-- NEW: NACIONALIZAM -->
 <div class="slide text-center" data-title="Srbi vs Hrvati">
 <h2>Nacionalna <span class="text-red">Statistika</span></h2>
 <p class="subtitle">Ko najviše spominje Srbe, Hrvate, i ko piše "balija"</p>
@@ -1474,8 +1155,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-1" style="max-width:70vw;margin:0 auto"><p><span class="text-gold">Mirza</span> vodi u oba smjera — 356 Srbi + 131 Hrvati = <span class="text-red">487 nacionalnih spominjanja</span>. Ukupno nacionalističke teme: <span class="text-red">2,205 poruka</span>. Mirza(508) > Aladin(389) > Džafer(373) > Adnan(209). <span class="text-orange">Aladin</span> vodi u "balija" sa 59 — self-deprecating humor ili provociranje?</p></div>
 </div>
-
-<!-- NEW: POLITIKA -->
 <div class="slide text-center" data-title="Politika">
 <h2>Politički <span class="text-purple">Kompas</span></h2>
 <div class="two-col mt-1">
@@ -1498,8 +1177,6 @@ small { font-size: 0.8em; }
 </div>
 </div>
 </div>
-
-<!-- NEW: RATNI HEROJI & CHODA -->
 <div class="slide text-center" data-title="Choda & Heroji">
 <h2><span class="text-gold">Choda</span>, Nanić & Palić</h2>
 <div class="stats-grid mt-2" style="grid-template-columns:repeat(3,1fr)">
@@ -1521,8 +1198,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-1" style="max-width:70vw;margin:0 auto"><p><span class="text-orange">Zulum</span> se spomenuo <span class="text-red">82</span> puta — Džafer(37), Aladin(20). Kad Džafer kaže "zulum" to je ili fudbal ili politika, nema trećeg.</p></div>
 </div>
-
-<!-- NEW: SVINJETINA -->
 <div class="slide text-center" data-title="Svinjetina">
 <h2>Haram <span class="text-orange">Report</span></h2>
 <p class="subtitle">Ko jede svinjetinu? Ko priča o njoj? 31 poruka ukupno.</p>
@@ -1534,8 +1209,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-1" style="max-width:60vw;margin:0 auto"><p>Mirza(7) · Armin(6) · Ismir(5) · Džafer(4) · Amar(4). <span class="text-orange">Armin</span> otvoreno priznaje. <span class="text-green">Džafer</span> prati tuđe grijehe. Jedina tema gdje je Aladin na dnu (1). Zulum levels: maxed.</p></div>
 </div>
-
-<!-- NEW: ARMIN DE -->
 <div class="slide text-center" data-title="Armin u DE">
 <h2>Armin's <span class="text-blue">German</span> Effect</h2>
 <p class="subtitle">Armin se odselio u Njemačku u septembru 2026</p>
@@ -1571,8 +1244,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-1" style="max-width:70vw;margin:0 auto"><p>Pad od <span class="text-red">63%</span>. Od 87 msg/dan na 32. Septembar je bio šok: samo 940 poruka (od 4,499 u junu). Njemačka ga udarila kao realnost. Arsenal navijanje ostaje — samo tiše. "kareniqi" count u septembru: 8 (od 256 godišnjih).</p></div>
 </div>
-
-<!-- NEW: TOP 20 REACTED -->
 <div class="slide" data-title="Top 20 Reacted">
 <h2 class="text-center">Top 20 <span class="text-gold">Najreaktiranijih</span> Poruka</h2>
 <div class="scroll-content">
@@ -1588,8 +1259,6 @@ small { font-size: 0.8em; }
 <div class="quote" style="border-color:var(--yellow)"><p>"kae babo"</p><p class="quote-author">— Amar Spahic, 7 Apr · 8 reactions · literally 2 words, 8 reactions</p></div>
 </div>
 </div>
-
-<!-- NEW: CHAT ENDURANCE -->
 <div class="slide text-center" data-title="Chat Endurance">
 <h2>Marathon <span class="text-red">Sessions</span></h2>
 <p class="subtitle">Najduže non-stop sesije (manje od 10 min pauza)</p>
@@ -1602,10 +1271,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-2" style="max-width:70vw;margin:0 auto"><p>30. maja grupa je chatovala <span class="text-gold">12 sati bez prestanka</span> — 2,082 poruke, jedna svakih 21 sekundi. Niko nije otišao spavat, jesti, ili razmisliti o životnim prioritetima. 18. juna: 1,619 poruka u 7 sati = <span class="text-red">3.9 poruke/minuti</span>. To je brže nego što većina ljudi tipka.</p></div>
 </div>
-
-<!-- ═══════════ ADVANCED ANALYSIS ═══════════ -->
-
-<!-- CH1: SOCIAL DYNAMICS COVER -->
 <div class="slide text-center" data-title="🧠 Grupna Dinamika">
 <h2>Grupna <span class="text-purple">Psihologija</span></h2>
 <p class="subtitle">Ko s kim, ko protiv koga, i ko koga ignorira</p>
@@ -1632,8 +1297,6 @@ small { font-size: 0.8em; }
 </div>
 </div>
 </div>
-
-<!-- CH1: GROUP ROLES -->
 <div class="slide" data-title="🧠 Uloge u Grupi">
 <h2 class="text-center">Ko je <span class="text-neon">Ko</span> u Grupi</h2>
 <p class="subtitle text-center">Svaka grupa ima arhetipove — ova ih ima previše</p>
@@ -1648,8 +1311,6 @@ small { font-size: 0.8em; }
 <div class="card" style="border-color:var(--purple)"><h4 class="text-purple">🎯 Artiljerac — Adnan</h4><p style="font-size:clamp(0.55rem,0.8vw,0.75rem)">216 započetih diskusija ali 4.8 avg repliera — NAJVIŠE. Kad Adnan baci temu, svi se uključe. Kvalitet > kvantitet.</p></div>
 </div>
 </div>
-
-<!-- CH2: COMMUNICATION STYLE -->
 <div class="slide" data-title="💬 Komunikacijski Stil">
 <h2 class="text-center">Kako <span class="text-blue">Komuniciramo</span></h2>
 <p class="subtitle text-center">Ne samo koliko — nego kako</p>
@@ -1664,8 +1325,6 @@ small { font-size: 0.8em; }
 <div class="award-card" style="border-color:var(--green)"><p class="text-green" style="font-size:clamp(0.65rem,0.9vw,0.85rem)">😂 HAHA SPAMMER</p><h4 class="text-green">Mirza K. (2,585)</h4><p style="font-size:clamp(0.5rem,0.75vw,0.7rem)">2,585 "haha/hehe/lol" u porukama. Ismir 2.: 1,553. Armin 3.: 745. Mirza se smije 3.5x više od prosjeka.</p></div>
 </div>
 </div>
-
-<!-- CH3: CHARACTER STATISTICS -->
 <div class="slide" data-title="📊 Karakter Statistika">
 <h2 class="text-center">Brojevi Koji <span class="text-red">Otkrivaju</span> Karakter</h2>
 <div class="two-col mt-1">
@@ -1701,8 +1360,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-1" style="text-align:center"><p style="font-size:clamp(0.55rem,0.85vw,0.8rem)">Paradoks: <span class="text-gold">Mirza</span> ima NAJVIŠE neodgovorenih poruka (795) ali NAJNIŽI utjecaj po diskusiji (3.9 repliera). <span class="text-red">Adnan</span> ima najmanje neodgovorenih (211) i NAJVIŠI utjecaj (4.8). Zaključak: manje pričaš → više te slušaju.</p></div>
 </div>
-
-<!-- CH4: YEAR IN REVIEW -->
 <div class="slide" data-title="📺 Godina u 12 Epizoda">
 <h2 class="text-center">2026: <span class="text-neon">Serija</span> u 12 Epizoda</h2>
 <p class="subtitle text-center">Netflix ne bi ovo pustio ni za free tier</p>
@@ -1721,8 +1378,6 @@ small { font-size: 0.8em; }
 <div class="card" style="border-color:var(--gold)"><h4 class="text-gold" style="font-size:clamp(0.6rem,0.85vw,0.8rem)">S01E12 — DECEMBAR</h4><p style="font-size:clamp(0.5rem,0.7vw,0.65rem)"><b>"Finale Sezone"</b> · 8,699 msg<br>MVP: Džafer (1,838). Najtiši mjesec. Šesti zaredom Džafer MVP! Od 25K u martu do 8K u decembru. Grupa je umorna. Ali Wrapped dolazi.</p></div>
 </div>
 </div>
-
-<!-- CH4: MVP TIMELINE -->
 <div class="slide text-center" data-title="📺 MVP Timeline">
 <h2>Mjesečni <span class="text-gold">MVP</span> Timeline</h2>
 <p class="subtitle">Ko je vladao i kad</p>
@@ -1742,8 +1397,6 @@ small { font-size: 0.8em; }
 </div>
 <div class="card mt-1" style="max-width:80vw;margin:0 auto"><p style="font-size:clamp(0.55rem,0.85vw,0.8rem)"><span class="text-gold">Mirza</span> vlada jan-feb, <span class="text-neon">Aladin</span> april, <span class="text-green">Ismir</span> eksplodira maj-jun (6,215 u junu!), <span class="text-blue">Armin</span> uzima aug prije odlaska — a onda <span class="text-orange">Džafer</span> preuzima i ne pušta 6 mjeseci (jul-dec). Mirza je kralj prvog polugodišta, Džafer je car drugog.</p></div>
 </div>
-
-<!-- CH5: PERSONALITY AWARDS -->
 <div class="slide" data-title="🏅 Personality Awards">
 <h2 class="text-center">Personality <span class="text-pink">Awards</span> 2026</h2>
 <p class="subtitle text-center">Nagrade za ponašanje koje niko nije tražio</p>
@@ -1758,8 +1411,6 @@ small { font-size: 0.8em; }
 <div class="award-card" style="border-color:var(--pink)"><p class="text-pink" style="font-size:clamp(0.6rem,0.85vw,0.8rem)">🏆 GOOGLE EXISTS</p><h4 class="text-pink">Senaid Bošković</h4><p style="font-size:clamp(0.5rem,0.7vw,0.65rem)">683 pitanja — 2. mjesto. Ali istovremeno 347 započetih diskusija. Pita pitanja na koje Google zna odgovor, ali grupa odgovara opet.</p></div>
 </div>
 </div>
-
-<!-- CH6: EVIDENCE ROOM -->
 <div class="slide text-center" data-title="🔍 Evidence Room">
 <h2>The <span class="text-red">Evidence</span> Room</h2>
 <p class="subtitle">CAUGHT IN 4K — Brojevi ne lažu</p>
@@ -1817,8 +1468,6 @@ small { font-size: 0.8em; }
 </div>
 </div>
 </div>
-
-<!-- CH6: THE VERDICT -->
 <div class="slide text-center" data-title="🔍 Konačna Presuda">
 <h2>Konačna <span class="text-gold">Presuda</span></h2>
 <p class="subtitle">Šta brojevi kažu o ovoj grupi</p>
@@ -1840,10 +1489,6 @@ Jedina grupa gdje je "jebo mater" izraz ljubavi, "bog te jebo" dnevna molitva, i
 </p>
 </div>
 </div>
-
-<!-- ═══════════ MILITARY SECTION ═══════════ -->
-
-<!-- CLASSIFIED COVER -->
 <div class="slide text-center" data-title="⚔️ Classified">
 <div style="border:2px solid var(--red);padding:3vw;max-width:70vw;margin:0 auto;background:rgba(239,68,68,0.05)">
 <p class="text-red" style="font-size:clamp(0.7rem,1.2vw,1.2rem);letter-spacing:0.5vw;text-transform:uppercase">⚠️ STROGO POVJERLJIVO ⚠️</p>
@@ -1852,8 +1497,6 @@ Jedina grupa gdje je "jebo mater" izraz ljubavi, "bog te jebo" dnevna molitva, i
 <p class="text-dim mt-2" style="font-size:clamp(0.6rem,0.9vw,0.85rem)">DOKUMENT: TU-2026-CLASSIFIED<br>DATUM: 29.12.2026<br>NIVO TAJNOSTI: CURENJE ZAGARANTOVANO</p>
 </div>
 </div>
-
-<!-- UNIT ESTABLISHMENT -->
 <div class="slide text-center" data-title="⚔️ Jedinica">
 <h2>Formiranje <span class="text-gold">Jedinice</span></h2>
 <div class="stats-grid mt-1" style="grid-template-columns:repeat(2,1fr);max-width:80vw">
@@ -1876,8 +1519,6 @@ Jedina grupa gdje je "jebo mater" izraz ljubavi, "bog te jebo" dnevna molitva, i
 </div>
 </div>
 </div>
-
-<!-- CHAIN OF COMMAND -->
 <div class="slide" data-title="⚔️ Lanac Komande">
 <h2 class="text-center">Lanac <span class="text-gold">Komande</span></h2>
 <p class="subtitle text-center">Ko kome odgovara (u teoriji — u praksi niko nikom ne odgovara)</p>
@@ -1947,8 +1588,6 @@ Jedina grupa gdje je "jebo mater" izraz ljubavi, "bog te jebo" dnevna molitva, i
 </div>
 </div>
 </div>
-
-<!-- PERSONNEL DOSSIERS: HIGH COMMAND -->
 <div class="slide" data-title="⚔️ Vrhovna Komanda">
 <h2 class="text-center">Vojni <span class="text-gold">Dosijei</span> — Vrhovna Komanda</h2>
 <div class="scroll-content" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8vw">
@@ -1993,8 +1632,6 @@ Jedina grupa gdje je "jebo mater" izraz ljubavi, "bog te jebo" dnevna molitva, i
 </div>
 </div>
 </div>
-
-<!-- PERSONNEL DOSSIERS: OFFICERS -->
 <div class="slide" data-title="⚔️ Oficiri">
 <h2 class="text-center">Vojni <span class="text-green">Dosijei</span> — Oficiri</h2>
 <div class="scroll-content" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8vw">
@@ -2063,8 +1700,6 @@ Jedina grupa gdje je "jebo mater" izraz ljubavi, "bog te jebo" dnevna molitva, i
 </div>
 </div>
 </div>
-
-<!-- MILITARY PERFORMANCE RANKINGS -->
 <div class="slide" data-title="⚔️ Performanse">
 <h2 class="text-center">Vojni <span class="text-neon">Performance</span> Index</h2>
 <p class="subtitle text-center">Bodovanje: Aktivnost(25) + Utjecaj(25) + Pouzdanost(20) + Disciplina(15) + Specijalizacija(15)</p>
@@ -2084,8 +1719,6 @@ Jedina grupa gdje je "jebo mater" izraz ljubavi, "bog te jebo" dnevna molitva, i
 </div>
 <div class="card mt-1" style="max-width:75vw;margin:0 auto"><p style="font-size:clamp(0.55rem,0.8vw,0.75rem)"><span class="text-gold">Mirza</span> dobija 92 jer vodi po svemu — ali gubi 8 bodova za disciplinu (515 kurac, jebo te bog 41x). <span class="text-blue">Armin</span> pada na 72 jer je dezertirao na Zapadni front u septembru — aktivnost -63%. <span class="text-orange">Tarik</span> ima 62 jer je prisutan ali nevidljiv — 29 tagova u 11,408 poruka = ghost operacija.</p></div>
 </div>
-
-<!-- MILITARY DECORATIONS -->
 <div class="slide" data-title="⚔️ Odlikovanja">
 <h2 class="text-center">Vojna <span class="text-gold">Odlikovanja</span></h2>
 <p class="subtitle text-center">Medalje dodijeljene na osnovu ratnog učinka</p>
@@ -2102,8 +1735,6 @@ Jedina grupa gdje je "jebo mater" izraz ljubavi, "bog te jebo" dnevna molitva, i
 <div class="award-card" style="border-color:var(--neon)"><p class="text-neon" style="font-size:clamp(0.6rem,0.85vw,0.8rem)">🏅 Orden Snajperskog Šutanja</p><h4 class="text-neon">Amar S.</h4><p style="font-size:clamp(0.5rem,0.7vw,0.65rem)">"nezz" (99x). Nikad ne otkriva poziciju. Kad puca — pogađa. 43 obrisane poruke = uništava dokaze.</p></div>
 </div>
 </div>
-
-<!-- FINAL COMMAND ASSESSMENT -->
 <div class="slide text-center" data-title="⚔️ Završna Procjena">
 <h2>Završna <span class="text-red">Procjena</span> Komande</h2>
 <div class="card-glow mt-2" style="max-width:75vw;margin:0 auto;border-color:var(--red);text-align:left">
@@ -2124,8 +1755,6 @@ Jedina grupa gdje je "jebo mater" izraz ljubavi, "bog te jebo" dnevna molitva, i
 </p>
 </div>
 </div>
-
-<!-- CLOSING -->
 <div class="slide text-center" data-title="Wrapped.">
 <h1 class="gradient-text" style="font-size:clamp(3rem,7vw,8rem)">WRAPPED.</h1>
 <p class="subtitle mt-1">Thanksgiving United · 2026</p>
@@ -2152,87 +1781,6 @@ Jedina grupa gdje je "jebo mater" izraz ljubavi, "bog te jebo" dnevna molitva, i
 
 </div>
 
-<script>
-(function() {
-  const slides = document.querySelectorAll('.slide');
-  const counter = document.getElementById('counter');
-  const progress = document.getElementById('progress');
-  const overview = document.getElementById('overview');
-  let current = 0, animating = false, overviewVisible = false;
-
-  function updateUI() {
-    counter.textContent = (current+1)+' / '+slides.length;
-    progress.style.width = ((current+1)/slides.length*100)+'%';
-    slides[current].querySelectorAll('.countup:not(.counted)').forEach(el => {
-      el.classList.add('counted'); animateCount(el);
-    });
-  }
-  function animateCount(el) {
-    const target = parseInt(el.dataset.target), start = performance.now();
-    function tick(now) {
-      const pct = Math.min((now-start)/1500, 1);
-      el.textContent = Math.round(target*(1-Math.pow(1-pct,3))).toLocaleString();
-      if (pct < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-  function goTo(index, dir) {
-    if (animating || index === current || index < 0 || index >= slides.length) return;
-    animating = true;
-    const old = slides[current], next = slides[index];
-    if (!dir) dir = index > current ? 'right' : 'left';
-    old.classList.remove('active');
-    old.classList.add(dir==='right' ? 'exiting-left' : 'exiting-right');
-    next.classList.add(dir==='right' ? 'entering-right' : 'entering-left');
-    setTimeout(() => {
-      old.className = 'slide'; next.className = 'slide active';
-      current = index; updateUI(); animating = false;
-    }, 350);
-  }
-  function toggleOverview() {
-    overviewVisible = !overviewVisible;
-    if (overviewVisible) {
-      overview.innerHTML = '';
-      slides.forEach((s,i) => {
-        const t = document.createElement('div');
-        t.className = 'overview-thumb' + (i===current?' current':'');
-        t.textContent = s.dataset.title||'Slide '+(i+1);
-        t.onclick = () => { overviewVisible=false; overview.classList.remove('visible'); goTo(i); };
-        overview.appendChild(t);
-      });
-      overview.classList.add('visible');
-    } else overview.classList.remove('visible');
-  }
-  document.addEventListener('keydown', e => {
-    if (overviewVisible && e.key!=='Escape') return;
-    switch(e.key) {
-      case 'ArrowRight': case 'ArrowDown': case ' ': e.preventDefault(); goTo(current+1,'right'); break;
-      case 'ArrowLeft': case 'ArrowUp': e.preventDefault(); goTo(current-1,'left'); break;
-      case 'Home': e.preventDefault(); goTo(0); break;
-      case 'End': e.preventDefault(); goTo(slides.length-1); break;
-      case 'Escape': e.preventDefault(); toggleOverview(); break;
-    }
-  });
-  document.addEventListener('click', e => {
-    if (overviewVisible || e.target.closest('.scroll-content')) return;
-    const x = e.clientX/window.innerWidth;
-    if (x > 0.65) goTo(current+1,'right'); else if (x < 0.35) goTo(current-1,'left');
-  });
-  let tx = 0, ty = 0, swiping = false;
-  document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; swiping = true; }, {passive: true});
-  document.addEventListener('touchmove', e => {
-    if (!swiping) return;
-    const dx = Math.abs(e.touches[0].clientX - tx), dy = Math.abs(e.touches[0].clientY - ty);
-    if (dy > dx * 1.2) swiping = false;
-  }, {passive: true});
-  document.addEventListener('touchend', e => {
-    if (!swiping) return;
-    const d = tx - e.changedTouches[0].clientX;
-    if (Math.abs(d) > 40) { d > 0 ? goTo(current+1,'right') : goTo(current-1,'left'); }
-    swiping = false;
-  });
-  slides[0].classList.add('active'); updateUI();
-})();
-</script>
+<script src="script.js"></script>
 </body>
 </html>
